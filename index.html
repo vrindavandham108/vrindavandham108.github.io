@@ -9,7 +9,8 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="hi_IN">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="वृन्दावन धाम · भक्ति, कथा और सृष्टि">
 <meta name="twitter:description" content="चित्र, भजन, भक्ति-गीत, भक्तों के चरित्र और श्रीहरि, शिव-पार्वती व सृष्टि की कथाएँ, सरल हिंदी में।"><meta name="twitter:image" content="https://vrindavandham108.github.io/share-image.jpg">
-<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#shPanel a.card[href="#shiv-3"] img{object-position:50% 0}
+</style></head><body>
 
 <meta name="claude:search" content="A colourful devotional website about Shri Krishna and Shri Ram. It has picture-story timelines of both leelas, the Bhagavat geet book, a place for the Ramayan summary, bhajan players, geets and pictures.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -381,6 +382,10 @@ footer p:not(.mantra){color:#ffb3d0;margin:10px 0 0;letter-spacing:.08em}
 <style id="vdTabs">
 .subnav.cmp{gap:6px;padding:0 8px 8px;flex-wrap:nowrap}
 .subnav.cmp a{padding:3px 13px;font-size:.98rem;white-space:nowrap}
+.br-three .sh-fig figcaption{display:none}
+.br-sq .sh-fig img,.br-sq .sh-fig .sh-ph{aspect-ratio:1/1;object-fit:cover}
+@media(max-width:420px){.br-tbl td{padding:6px 4px;font-size:.92rem;overflow-wrap:anywhere}#navBr,#navSh{gap:4px;padding:0 4px 8px}#navBr a,#navSh a{padding:3px 8px;font-size:.9rem}}
+@media(max-width:340px){#navBr a,#navSh a{padding:3px 6px;font-size:.86rem}nav .subnav{gap:5px;padding-inline:4px}.subnav a{padding:4px 10px;font-size:.92rem}}
 .stabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:4px 0 10px;scrollbar-width:none}
 .stabs::-webkit-scrollbar{display:none}
 @media(min-width:700px){.stabs{justify-content:center}}
@@ -418,13 +423,14 @@ footer p:not(.mantra){color:#ffb3d0;margin:10px 0 0;letter-spacing:.08em}
 .qz-msg{font-size:1.2rem;margin-bottom:18px}
 @media(max-width:560px){.qz-opts{grid-template-columns:1fr}.qz-tools{grid-template-columns:1fr 1fr}.qz-tools label:last-child{grid-column:1/-1}.qz-panel{padding:16px}.qz-q{font-size:1.15rem}}
 nav .wrap{gap:4px 16px}
-@media(max-width:520px){nav .wrap{gap:4px 14px}nav .wrap a{font-size:.97rem}nav .wrap .ic,nav .wrap .pg{display:none}}
+@media(max-width:520px){nav .wrap{flex-wrap:nowrap;gap:8px;padding-inline:6px}nav .wrap a{font-size:.9rem;white-space:nowrap}nav .wrap .pg{display:none}}
+@media(max-width:399px){nav .wrap{gap:7px}nav .wrap a{font-size:.85rem}nav .wrap .hm{display:none}}
 #vdDock{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:8px}
 #vdDock #modeBtn{width:42px;height:42px;padding:0;border-radius:50%;background:var(--night);color:var(--cream);border:2px solid var(--marigold);font-size:1.15rem;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 #vdDock #aboutBtn{box-shadow:0 2px 10px rgba(0,0,0,.35),0 0 0 3px rgba(255,178,36,.3)}
 </style>
 
-<nav id="navVd" aria-label="Sections"><div class="wrap"><a href="#home" data-p="home"><span class="ic">🏠 </span>मुख्य<span class="pg"> पृष्ठ</span></a><a href="#shree-hari" data-p="shree-hari"><span class="ic">🪈 </span>श्रीहरि</a><a href="#shiv" data-p="shiv"><span class="ic">🔱 </span>शिव-पार्वती</a><a href="#brahmanda" data-p="brahmanda"><span class="ic">🌌 </span>सृष्टि</a><a href="#quiz" data-p="quiz"><span class="ic">🎯 </span>क्विज़</a></div>
+<nav id="navVd" aria-label="Sections"><div class="wrap"><a href="#home" data-p="home" aria-label="मुख्य पृष्ठ"><span class="ic">🏠 </span><span class="hm">मुख्य</span><span class="pg"> पृष्ठ</span></a><a href="#shree-hari" data-p="shree-hari"><span class="ic">🪈 </span>श्रीहरि</a><a href="#shiv" data-p="shiv"><span class="ic">🔱 </span>शिव-पार्वती</a><a href="#brahmanda" data-p="brahmanda"><span class="ic">🌌 </span>सृष्टि</a><a href="#quiz" data-p="quiz"><span class="ic">🎯 </span>क्विज़</a></div>
 <div class="subnav" id="sub-home" hidden><a href="#pictures">चित्र</a><a href="#music">संगीत</a><a href="#geet-page">गीत</a><a href="#bhakt">भक्त चरित्र</a></div>
 <div class="subnav" id="sub-hari" hidden><a href="#krishna-leela">श्रीकृष्ण</a><a href="#ram-leela">श्रीराम</a><a href="#avatar">अवतार</a></div>
 <div class="subnav" id="sub-krishna" hidden><a href="#shree-hari">← श्रीहरि</a><a href="#krishna-leela">लीला</a><a href="#saar-page">भागवत सार</a></div>
@@ -1145,7 +1151,7 @@ function route(){
  const names=['quiz','home','shree-hari','krishna-leela','ram-leela','ramayan-saar','pictures','music','geet-page','saar-page','bhakt','avatar','shiv'];
  const hash=location.hash.slice(1),m=hash.match(/^book-(\d+)$/),k=m&&chapters[+m[1]]?+m[1]:null,rm=hash.match(/^rsaar-(\d+)$/),rk=rm&&ramChapters[+rm[1]]?+rm[1]:null;
  const bm=hash.match(/^bhakt-(\d+)$/),bk=bm&&bhakts[+bm[1]-1]?+bm[1]-1:null;
- const page=k!==null?'saar-page':rk!==null?'ramayan-saar':bk!==null?'bhakt':/^brahmanda(-\d(-\d)?)?$/.test(hash)?'brahmanda':/^shiv(-\d(-\d)?)?$/.test(hash)?'shiv':names.includes(hash)?hash:'home';
+ const page=k!==null?'saar-page':rk!==null?'ramayan-saar':bk!==null?'bhakt':/^brahmanda(-\d(-\d)?)?$/.test(hash)?'brahmanda':/^shiv(-\d(-\d(-\d+)?)?)?$/.test(hash)?'shiv':names.includes(hash)?hash:'home';
  document.querySelectorAll('[data-page]').forEach(s=>s.hidden=s.dataset.page!==page);
  const god={'krishna-leela':'krishna','saar-page':'krishna','ram-leela':'ram','ramayan-saar':'ram'}[page];
  const par={'home':'home','pictures':'home','music':'home','geet-page':'home','bhakt':'home','shree-hari':'shree-hari','krishna-leela':'shree-hari','saar-page':'shree-hari','ram-leela':'shree-hari','ramayan-saar':'shree-hari','avatar':'shree-hari','shiv':'shiv','brahmanda':'brahmanda','quiz':'quiz'}[page];
@@ -1162,6 +1168,7 @@ box.addEventListener('keydown',e=>{if(!slides.length)return;if(e.key==='ArrowLef
 $('toTop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 addEventListener('scroll',()=>$('toTop').hidden=scrollY<600,{passive:true});
 </script>
+<script src="vivah.js"></script>
 <script src="shiv.js"></script>
 <script src="srishti.js"></script>
 <script src="questions.js"></script>
