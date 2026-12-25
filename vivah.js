@@ -10,7 +10,7 @@ function shVivah(p){
  .vv-step,.vv details,.vv-geet{background:#fff3da;color:#4a0d24;border-radius:14px;padding:12px;margin:12px 0}
  .vv-step b{display:block;color:#a30f45;font-size:1.15rem}.vv summary{font-weight:700;cursor:pointer}
  .vv-geet{white-space:pre-line;line-height:2;border-left:6px solid #e85d04;border-right:6px solid #e85d04}
- .vv-row{display:flex;gap:10px;align-items:flex-start;text-align:left}.vv-row.alt{flex-direction:row-reverse}.vv .vv-row img{width:clamp(96px,28%,150px);aspect-ratio:1;object-fit:cover;flex:none}.vv-row>:not(span){max-width:30%}.vv-row span{flex:1;line-height:1.9}
+ .vv-row{display:flex;gap:10px;align-items:flex-start;text-align:left}.vv-row.alt{flex-direction:row-reverse}.vv figure{border:0;background:none;border-radius:0;margin:0;overflow:visible}.vv figcaption{display:none}.vv-row>figure{flex:0 0 clamp(110px,32%,240px)}.vv .vv-row img{box-sizing:border-box;width:100%;aspect-ratio:1;object-fit:cover;flex:none}.vv-row>:not(span){max-width:40%}.vv-row span{flex:1;line-height:1.9}
  .vv-pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .vv button{font:inherit;background:#ffc44d;color:#4a0d24;border:0;border-radius:30px;padding:10px 22px;font-weight:700}
  .vv-petal{position:fixed;top:-30px;z-index:50;pointer-events:none;animation:vvFall 3.5s linear forwards}@keyframes vvFall{to{transform:translateY(110vh) rotate(360deg)}}`;
