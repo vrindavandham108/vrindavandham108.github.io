@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>कंचे | धरोहर</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Yatra+One&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fdf0d5;font:17px/1.6 Hind,system-ui,sans-serif;text-align:center;padding:52px 10px 10px;background:radial-gradient(circle at 50% -10%,#7a1e63,#2b1055 40%,#12082a 80%) fixed}
+h1{font:400 clamp(40px,10vw,66px)/1.3 'Yatra One',Hind,serif;color:#ffc95c;margin:0;text-shadow:0 0 24px #ff9d2e99,0 4px 0 #8f1048}
+canvas{display:block;width:clamp(290px,calc(100dvh - 290px),540px);max-width:100%;margin:10px auto;touch-action:none;border:7px ridge #ffc95c;border-radius:24px;box-shadow:0 0 50px #ffb22466}
+.o{font:600 16px Hind,sans-serif;margin:4px;padding:8px 16px;border-radius:30px;border:2px solid #ffc95c;background:#2a1650;color:#fdf0d5;cursor:pointer}
+#msg{max-width:540px;margin:8px auto;padding:10px;border:2px solid #ffc95c;border-radius:18px;background:#251248}
+details{position:fixed;top:8px;right:8px;z-index:5;padding:6px 10px;max-width:min(320px,92vw);text-align:left;border:2px solid #ffc95c;border-radius:14px;background:#251248}
+summary{list-style:none;cursor:pointer;font-size:22px;text-align:right}summary::-webkit-details-marker{display:none}
+</style></head><body>
+<details><summary aria-label="जानकारी">ℹ️</summary><p><b>कैसे खेलें:</b> सफ़ेद गोली को उँगली या माउस से पीछे की ओर खींचें और छोड़ दें। ज़्यादा खींचेंगे तो तेज़ जाएगी। घेरे से बाहर निकला हर कंचा 1 अंक। कंचा निकला तो एक बारी और।</p><p><b>जीत:</b> सारे कंचे निकलने पर ज़्यादा अंक वाला। अकेले खेलें तो कम से कम निशानों में निकालें।</p></details>
+<h1>कंचे</h1>
+<button class="o" data-n="1">एक खिलाड़ी</button><button class="o" data-n="2">दो खिलाड़ी</button>
+<canvas id="c" width="400" height="400" aria-label="कंचे का मैदान"></canvas><div id="msg" aria-live="polite"></div>
+<script>
+const $=q=>document.querySelector(q),say=t=>$('#msg').textContent=t,cv=$('#c'),g=cv.getContext('2d');
+const HUE=['#1769c2','#14b37d','#e0453a','#8a5bd1','#ff9d1c'];
+let n,turn,score,shots,m,shooter,drag,moving,got,over;
+const ball=(x,y,c)=>({x,y,c,vx:0,vy:0});
+function start(p){n=p;turn=0;score=[0,0];shots=0;over=moving=false;drag=null;got=0;
+m=[ball(200,180,HUE[0])];for(let i=0;i<8;i++)m.push(ball(200+38*Math.cos(i*Math.PI/4),180+38*Math.sin(i*Math.PI/4),HUE[i%5]));
+shooter=ball(200,360,'#eeeeee');m.push(shooter);say('सफ़ेद गोली को पीछे खींचकर छोड़ें।')}
+const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left-cv.clientLeft)*400/cv.clientWidth,(e.clientY-r.top-cv.clientTop)*400/cv.clientHeight]};
+cv.onpointerdown=e=>{if(moving||over)return;cv.setPointerCapture(e.pointerId);const p=at(e);drag={s:p,p}};
+cv.onpointermove=e=>{if(drag)drag.p=at(e)};
+cv.onpointercancel=()=>drag=null;
+cv.onpointerup=()=>{if(!drag)return;let dx=drag.s[0]-drag.p[0],dy=drag.s[1]-drag.p[1];drag=null;const d=Math.hypot(dx,dy);if(d<8)return;const v=Math.min(d,120)*.12/d;shooter.vx=dx*v;shooter.vy=dy*v;moving=true;got=0;shots++};
+function step(){for(let k=0;k<4;k++){for(const a of m){a.x+=a.vx/4;a.y+=a.vy/4;if(a.x<12||a.x>388){a.vx*=-.7;a.x=Math.max(12,Math.min(388,a.x))}if(a.y<12||a.y>388){a.vy*=-.7;a.y=Math.max(12,Math.min(388,a.y))}}
+for(let i=0;i<m.length;i++)for(let j=i+1;j<m.length;j++){const a=m[i],b=m[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(!d||d>=24)continue;const x=dx/d,y=dy/d,o=(24-d)/2;a.x-=x*o;a.y-=y*o;b.x+=x*o;b.y+=y*o;const v=(a.vx-b.vx)*x+(a.vy-b.vy)*y;if(v>0){a.vx-=v*x;a.vy-=v*y;b.vx+=v*x;b.vy+=v*y}}}
+m.forEach(a=>{a.vx*=.975;a.vy*=.975});
+m=m.filter(a=>{if(a!=shooter&&Math.hypot(a.x-200,a.y-180)>130){score[turn]++;got++;return false}return true});
+if(m.every(a=>Math.hypot(a.vx,a.vy)<.08))stop()}
+function stop(){moving=false;m.forEach(a=>a.vx=a.vy=0);shooter.x=200;shooter.y=360;
+if(m.length==1){over=true;say(n==1?`शाबाश! 🏆 ${shots} निशानों में सारे कंचे निकले।`:score[0]==score[1]?'बराबरी! 🤝':`खिलाड़ी ${score[0]>score[1]?1:2} की जीत! 🏆🌸`);return}
+if(!got&&n==2)turn=1-turn;say((got?`${got} कंचे बाहर! 🎉 `:'चूक गए! 😅 ')+(n==2?`खिलाड़ी ${turn+1} की बारी। (${score.join(' - ')})`:`अंक: ${score[0]}, निशाने: ${shots}`))}
+function draw(){if(moving)step();g.fillStyle='#a9642c';g.fillRect(0,0,400,400);
+g.strokeStyle='#ffe2a6';g.lineWidth=4;g.beginPath();g.arc(200,180,130,0,7);g.stroke();g.setLineDash([4,10]);g.beginPath();g.arc(200,180,142,0,7);g.stroke();g.setLineDash([]);
+for(const a of m){const s=g.createRadialGradient(a.x-4,a.y-5,1,a.x,a.y,12);s.addColorStop(0,'#fff');s.addColorStop(.35,a.c);s.addColorStop(1,'#1c0b2e');g.fillStyle=s;g.beginPath();g.arc(a.x,a.y,12,0,7);g.fill()}
+if(drag){const dx=drag.s[0]-drag.p[0],dy=drag.s[1]-drag.p[1],d=Math.hypot(dx,dy)||1,l=Math.min(d,120);g.strokeStyle='#fff';g.setLineDash([8,6]);g.beginPath();g.moveTo(shooter.x,shooter.y);g.lineTo(shooter.x+dx/d*l,shooter.y+dy/d*l);g.stroke();g.setLineDash([])}
+requestAnimationFrame(draw)}
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>start(+b.dataset.n));start(1);draw();
+</script><script src="../common.js"></script></body></html>

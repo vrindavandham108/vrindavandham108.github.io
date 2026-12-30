@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>बाघ-बकरी (आडु पुलि आट्टम) | धरोहर</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Yatra+One&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fdf0d5;font:17px/1.6 Hind,system-ui,sans-serif;text-align:center;padding:16px;background:radial-gradient(circle at 50% -10%,#7a1e63,#2b1055 40%,#12082a 80%) fixed}
+h1{font:400 clamp(40px,10vw,70px)/1.3 'Yatra One',Hind,serif;color:#ffc95c;margin:0;text-shadow:0 0 24px #ff9d2e99,0 4px 0 #8f1048}
+.frame{max-width:540px;margin:14px auto;padding:14px;border:6px ridge #ffc95c;border-radius:180px 180px 18px 18px/90px 90px 18px 18px;background:linear-gradient(160deg,#c2185b,#6a0f49);box-shadow:0 0 50px #ffb22455}
+svg{width:100%;display:block;overflow:visible}
+line{stroke:#ffd978;stroke-width:.8}
+g{cursor:pointer}g circle{fill:#3a1d66;stroke:#ffd978;stroke-width:.6}
+.T circle{fill:#f29b1d}.G circle{fill:#fff0cf}
+.sel circle{stroke:#fff;stroke-width:1.8}.can circle{fill:#2fbf7f}
+text{font-size:6px;text-anchor:middle;dominant-baseline:central}
+button{font:600 16px Hind,sans-serif;margin:4px;padding:8px 16px;border-radius:30px;border:2px solid #ffc95c;background:#2a1650;color:#fdf0d5;cursor:pointer}
+button[aria-pressed=true]{background:#ffc95c;color:#3b0d35}
+#msg{max-width:540px;margin:10px auto;padding:12px;border:2px solid #ffc95c;border-radius:18px;background:#251248}
+</style></head><body>
+<h1>बाघ-बकरी</h1>
+<div><button id="mG">मैं बकरी</button><button id="mT">मैं बाघ</button><button id="m2">दो खिलाड़ी</button></div>
+<div class="frame"><svg viewBox="0 0 100 102" id="s"></svg></div>
+<p id="score"></p><div id="msg" aria-live="polite"></div>
+<p><small>3 बाघ, 15 बकरियाँ। पहले सारी बकरियाँ एक-एक करके बिछती हैं, फिर चलती हैं। बाघ सीधी रेखा में बकरी के ऊपर से खाली जगह पर कूदकर उसे खाता है। 5 बकरियाँ खाईं तो बाघ जीते, बाघों का रास्ता बंद हुआ तो बकरियाँ। अलग इलाक़ों में नियम थोड़े बदलते हैं।</small></p>
+<script>
+const Y=[32,53,74,96],P=[[50,4]];
+Y.forEach((y,r)=>{const xs=[8,36,64,92].map(x=>50+(x-50)*(y-4)/92);(r<3?[2,...xs,98]:xs).forEach(x=>P.push([x,y]))});
+const lines=[[1,2,3,4,5,6],[7,8,9,10,11,12],[13,14,15,16,17,18],[19,20,21,22],[1,7,13],[6,12,18],[0,2,8,14,19],[0,3,9,15,20],[0,4,10,16,21],[0,5,11,17,22]];
+const adj=P.map(()=>[]),jumps=P.map(()=>[]);
+for(const l of lines)l.forEach((a,i)=>{for(const d of[1,-1]){const b=l[i+d],c=l[i+2*d];if(b!=null)adj[a].push(b);if(c!=null)jumps[a].push([b,c])}});
+function moves(s,side){const m=[];
+if(side=='G'&&s.hand){s.b.forEach((v,t)=>v||m.push({f:-1,t}));return m}
+s.b.forEach((v,f)=>{if(v!=side)return;for(const t of adj[f])s.b[t]||m.push({f,t});if(side=='T')for(const[x,t]of jumps[f])s.b[x]=='G'&&!s.b[t]&&m.push({f,t,x})});return m}
+function apply(s,m,side){const n={b:[...s.b],hand:s.hand,cap:s.cap};if(m.f<0)n.hand--;else n.b[m.f]=0;n.b[m.t]=side;if(m.x!=null){n.b[m.x]=0;n.cap++}return n}
+const other=x=>x=='T'?'G':'T';
+function search(s,side,d,a,b){if(s.cap>=5)return 1e4+d;const m=moves(s,side);if(!m.length)return side=='T'?-1e4-d:1e4+d;
+if(!d){const t=moves(s,'T');return s.cap*100+t.length*3+t.filter(x=>x.x!=null).length*25}
+let best=side=='T'?-1e9:1e9;for(const x of m){const v=search(apply(s,x,side),other(side),d-1,a,b);if(side=='T'){best=Math.max(best,v);a=Math.max(a,v)}else{best=Math.min(best,v);b=Math.min(b,v)}if(a>=b)break}return best}
+let s,side,sel,human,over,quiet,timer;
+const $=q=>document.querySelector(q),say=t=>$('#msg').textContent=t;
+const pick=a=>a[Math.random()*a.length|0];
+function draw(){const m=sel==null?[]:moves(s,side).filter(x=>x.f==sel).map(x=>x.t);
+$('#s').innerHTML=lines.map(l=>{const a=P[l[0]],b=P[l.at(-1)];return`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`}).join('')+P.map(([x,y],i)=>{const v=s.b[i];return`<g data-i="${i}" class="${v||''} ${i==sel?'sel':''} ${m.includes(i)?'can':''}"><circle cx="${x}" cy="${y}" r="${v?5:2.8}"/><text x="${x}" y="${y}">${v=='T'?'🐅':v=='G'?'🐐':''}</text></g>`}).join('');
+$('#score').textContent=`${side=='T'?'बाघ':'बकरी'} की बारी। बाकी बकरियाँ: ${s.hand}, खाई गईं: ${s.cap}/5`}
+function play(m){s=apply(s,m,side);sel=null;quiet=m.x!=null||s.hand?0:quiet+1;
+if(m.x!=null)say(pick(['बाघ: “आज का भोजन स्वादिष्ट था!” 😋','एक बकरी गई… उसने “में-में” भी पूरा नहीं किया। 🙀']));
+else say(side=='G'?pick(['बकरी: “पकड़ के दिखाओ!” 😜','झुंड में ही ताक़त है। 🐐']):pick(['बाघ घात लगा रहा है… 👀','बाघ: “धीरज, भोजन आएगा।”']));
+side=other(side);
+if(s.cap>=5){over=true;say('बाघ जीत गए! 🐅 बकरियों की सभा स्थगित।')}
+else if(!moves(s,side).length){over=true;say(side=='T'?'बकरियाँ जीत गईं! 🐐 बाघ बेचारे फँस गए।':'बकरियाँ हिल भी नहीं सकतीं, बाघ जीत गए! 🐅')}
+else if(quiet>=60){over=true;say('बराबरी! दोनों थक गए, चाय पीजिए। ☕')}
+draw();bot()}
+function bot(){if(over||human=='2'||human==side)return;timer=setTimeout(()=>{let best=[],v=side=='T'?-1e9:1e9;
+for(const m of moves(s,side)){const w=search(apply(s,m,side),other(side),3,-1e9,1e9);if(w==v)best.push(m);else if(side=='T'?w>v:w<v){v=w;best=[m]}}play(pick(best))},500)}
+$('#s').onclick=e=>{const g=e.target.closest('g');if(!g||over||(human!='2'&&human!=side))return;const i=+g.dataset.i,m=moves(s,side),hit=m.find(x=>x.t==i&&(x.f<0||x.f==sel));if(hit)return play(hit);sel=s.b[i]==side&&m.some(x=>x.f==i)?i:null;draw()};
+function start(h){clearTimeout(timer);human=h;s={b:Array(23).fill(0),hand:15,cap:0};[0,3,4].forEach(i=>s.b[i]='T');side='G';sel=null;over=false;quiet=0;['G','T','2'].forEach(k=>$('#m'+k).setAttribute('aria-pressed',k==h));say('पहले बकरी चलेगी। हरे बिंदु बताते हैं कि चुनी गोटी कहाँ जा सकती है।');draw();bot()}
+for(const k of['G','T','2'])$('#m'+k).onclick=()=>start(k);start('G');
+</script><script src="../common.js"></script></body></html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>दायकट्टम | धरोहर</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Yatra+One&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fdf0d5;font:17px/1.6 Hind,system-ui,sans-serif;text-align:center;padding:50px 8px 8px;background:radial-gradient(circle at 50% -10%,#7a1e63,#2b1055 40%,#12082a 80%) fixed}
+h1{font:400 clamp(36px,9vw,60px)/1.3 'Yatra One',Hind,serif;color:#ffc95c;margin:0;text-shadow:0 0 24px #ff9d2e99,0 4px 0 #8f1048}
+main{display:grid;justify-items:center}aside{width:100%;max-width:420px}
+svg{display:block;width:min(100%,max(340px,calc(100dvh - 160px)),680px);margin:8px auto;border:6px ridge #ffc95c;border-radius:24px;background:#4a0b38;box-shadow:0 0 50px #ffb22466}
+.o{font:600 16px Hind,sans-serif;margin:4px;padding:8px 15px;border-radius:30px;border:2px solid #ffc95c;background:#2a1650;color:#fdf0d5;cursor:pointer}
+.o:disabled{opacity:.4}#go{background:linear-gradient(#ffd978,#f29b1d);color:#3b0d35;font-size:21px}
+#k{font-size:28px;min-height:46px}
+#msg{margin:8px auto;padding:10px;border:2px solid #ffc95c;border-radius:18px;background:#251248}
+details{position:fixed;top:8px;right:8px;z-index:5;padding:6px 10px;max-width:min(320px,92vw);text-align:left;border:2px solid #ffc95c;border-radius:14px;background:#251248}
+summary{list-style:none;cursor:pointer;font-size:22px;text-align:right}summary::-webkit-details-marker{display:none}
+@media(min-width:900px){main{grid-template-columns:auto 360px;justify-content:center;align-items:center;gap:30px}}
+.die{display:inline-block;min-width:110px;padding:2px 12px;margin:2px;border-radius:6px;background:linear-gradient(#f6dc9c,#c98a3c);color:#3b0d35;font-size:20px;letter-spacing:4px}
+</style></head><body data-ludo="1">
+<details><summary aria-label="जानकारी">ℹ️</summary><p><b>कैसे खेलें:</b> गोटियाँ बीच से निकलती हैं, अपनी भुजा से नीचे जाती हैं, पूरा चक्कर लगाकर वापस बीच में आती हैं।</p><p><b>पासे:</b> दो लंबे पासों के अंक जुड़ते हैं; दोनों ख़ाली हों तो 12। गोटी बाहर निकालने के लिए 1 (दायम) चाहिए। 1, 5, 6, 12 पर एक बारी और।</p><p>✿ घर सुरक्षित हैं। गोटी मारने पर एक बारी और। बीच में पहुँचने को ठीक गिनती चाहिए।</p><p><b>जीत:</b> चारों गोटियाँ पहले वापस लाने वाला। यह आसान रूप है, अलग इलाक़ों में नियम बदलते हैं।</p></details>
+<h1>दायकट्टम</h1>
+<main><svg id="v" viewBox="0 0 15 15" aria-label="दायकट्टम का पट"></svg>
+<aside><button class="o" data-n="0">कंप्यूटर के साथ</button><button class="o" data-n="2">2</button><button class="o" data-n="3">3</button><button class="o" data-n="4">4 खिलाड़ी</button>
+<div id="k"></div><button class="o" id="go">पासे फेंकें</button><div id="pick"></div><div id="msg" aria-live="polite"></div><p id="s"></p></aside></main>
+<script>
+const $=q=>document.querySelector(q),say=t=>$('#msg').textContent=t;
+const run=(n,f)=>[...Array(n).keys()].map(f);
+const mid=run(6,i=>[7,9+i]),path=[...mid,...run(6,i=>[8,14-i]),...run(6,i=>[9+i,8]),[14,7],...run(6,i=>[14-i,6]),...run(6,i=>[8,5-i]),[7,0],...run(6,i=>[6,i]),...run(6,i=>[5-i,6]),[0,7],...run(6,i=>[i,8]),...run(6,i=>[6,9+i]),[7,14],...run(6,i=>[7,14-i])];
+const END=path.length;
+const rot=([x,y],r)=>{while(r--)[x,y]=[y,14-x];return[x,y]};
+const SAFE=[0,1,2,3].flatMap(r=>[[7,14],[6,12],[8,12]].map(p=>rot(p,r)+''));
+const PIC=['🦚','🐘','🐅','🐒'],NM=['मोर','हाथी','बाघ','बंदर'],COL=['#1769c2','#8a5bd1','#e0661f','#14794f'];
+let P,turn,val,over,cpu,timer;
+const key=(seat,i)=>i<0||i>=END?null:rot(path[i],seat)+'';
+const enemy=(p,c)=>P.some(q=>q!=p&&q.g.some(i=>key(q.seat,i)===c));
+function target(p,i){const t=i+val;if(i==END||t>END||i<0&&val!=1)return null;const c=key(p.seat,t);return c&&SAFE.includes(c)&&enemy(p,c)?null:t}
+const movable=()=>val?run(4,n=>n).filter(n=>target(P[turn],P[turn].g[n])!=null):[];
+const bot=()=>cpu&&turn==1;
+function draw(){const m=bot()?[]:movable(),used={};
+let h='';for(let y=0;y<15;y++)for(let x=0;x<15;x++){const a=x>5&&x<9,c=y>5&&y<9;if(a==c)continue;const safe=SAFE.includes([x,y]+'');h+=`<rect x="${x+.04}" y="${y+.04}" width=".92" height=".92" rx=".15" fill="${safe?'#ffb224':(x==7||y==7)?'#d6f0d2':(x+y)%2?'#ffe8b0':'#ffd0c2'}"/>`+(safe?`<text x="${x+.5}" y="${y+.8}" font-size=".85" text-anchor="middle" fill="#8f1048">✿</text>`:'')}
+h+='<rect x="6" y="6" width="3" height="3" rx=".4" fill="#c2185b" stroke="#ffc95c" stroke-width=".15"/><text x="7.5" y="8" font-size="1.4" text-anchor="middle">🪷</text>';
+P.forEach((p,j)=>p.g.forEach((i,n)=>{let x,y;if(i<0||i==END){x=6.6+n*.6;y=8.6;for(let r=0;r<p.seat;r++)[x,y]=[y,15-x]}else{[x,y]=rot(path[i],p.seat);const k=used[[x,y]]=(used[[x,y]]||0)+1;x+=.5+(k-1)*.22;y+=.5-(k-1)*.22}
+const can=j==turn&&m.includes(n);
+h+=`<g data-n="${can?n:''}" style="cursor:${can?'pointer':'default'}"><circle cx="${x}" cy="${y}" r="${i<0||i==END?.3:.58}" fill="${COL[p.seat]}" stroke="${can?'#000':'#fff'}" stroke-width="${can?.2:.08}"/><text x="${x}" y="${y+(i<0||i==END?.14:.27)}" font-size="${i<0||i==END?.38:.75}" text-anchor="middle">${PIC[p.seat]}</text></g>`}));
+$('#v').innerHTML=h;
+$('#pick').replaceChildren(...m.map(n=>{const e=document.createElement('button'),i=P[turn].g[n];e.className='o';e.textContent=`गोटी ${n+1} (${i<0?'घर में':END-i+' दूर'})`;e.onclick=()=>move(n);return e}));
+$('#s').textContent=P.map(p=>`${PIC[p.seat]} पहुँचीं: ${p.g.filter(i=>i==END).length}/4`).join('   ');
+$('#go').disabled=over||val>0||bot()}
+function next(again){val=0;if(!again)turn=(turn+1)%P.length;draw();if(!over&&bot())timer=setTimeout(toss,900)}
+function toss(){if(over||val)return;const d=run(2,()=>Math.random()*4|0);val=d[0]+d[1]||12;$('#k').innerHTML=d.map(v=>`<span class="die">${'●'.repeat(v)||'○'}</span>`).join(' ');
+const m=movable(),p=P[turn];say(`${NM[p.seat]}: ${val==1?'दायम! 🎉':val+' घर।'}${m.length?' गोटी चुनें।':' कोई चाल नहीं। 😅'}`);draw();
+if(!m.length)timer=setTimeout(()=>next([1,5,6,12].includes(val)),1200);
+else if(bot()){const sc=n=>{const t=target(p,p.g[n]),c=key(p.seat,t);return(t==END?90:0)+(c&&!SAFE.includes(c)&&enemy(p,c)?100:0)+(SAFE.includes(c)?30:0)+t/10};timer=setTimeout(()=>move(m.sort((a,b)=>sc(b)-sc(a))[0]),900)}}
+function move(n){const p=P[turn],t=target(p,p.g[n]);if(!val||t==null||over)return;clearTimeout(timer);p.g[n]=t;const c=key(p.seat,t);let cut=false;
+if(c&&!SAFE.includes(c))P.forEach(q=>{if(q!=p)q.g=q.g.map(i=>{if(key(q.seat,i)===c){cut=true;say(`धड़ाम! 💥 ${NM[q.seat]} की गोटी घर वापस।`);return -1}return i})});
+if(p.g.every(i=>i==END)){over=true;say(`${PIC[p.seat]} ${NM[p.seat]} की जीत! 🏆🌸`)}
+next(cut||[1,5,6,12].includes(val))}
+function start(n){clearTimeout(timer);cpu=!n;P={0:[0,2],2:[0,2],3:[0,1,2],4:[0,1,2,3]}[n].map(seat=>({seat,g:[-1,-1,-1,-1]}));turn=0;val=0;over=false;$('#k').textContent='';say(cpu?'आप मोर हैं। पासे फेंकें!':'मोर से शुरू करें।');draw()}
+$('#v').onclick=e=>{const g=e.target.closest('g');if(g&&g.dataset.n!=='')move(+g.dataset.n)};
+$('#go').onclick=toss;document.querySelectorAll('[data-n]').forEach(b=>{if(b.tagName=='BUTTON')b.onclick=()=>start(+b.dataset.n)});start(0);
+</script><script src="../common.js"></script></body></html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>धरोहर रक्षक</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Yatra+One&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fdf0d5;font:17px/1.6 Hind,system-ui,sans-serif;text-align:center;padding:10px}
+#bg{position:fixed;inset:-30px;z-index:-1;background-size:cover;background-position:center;filter:blur(9px) brightness(.34) saturate(1.3);animation:z 30s ease-in-out infinite alternate}@keyframes z{to{transform:scale(1.08)}}
+h1{font:400 clamp(38px,9vw,64px)/1.3 'Yatra One',Hind,serif;color:#ffd36a;margin:0;text-shadow:0 0 28px #ff8a00aa,0 3px 0 #7a2b06}
+button,.f{font:600 16px Hind,sans-serif;margin:4px;padding:8px 16px;border-radius:30px;border:1px solid #ffd36a;background:#2a120ccc;color:#fdf0d5;cursor:pointer;display:inline-block}
+#msg{font-size:19px;margin:6px}#game{max-width:960px;margin:auto}
+.frame{margin:8px auto;padding:10px;border-radius:18px;background:linear-gradient(135deg,#f9e29a,#8a5a14 30%,#f3cf6b 55%,#6e420c);box-shadow:0 20px 60px #000b,0 0 40px #ffb22455;width:min(100%,max(340px,calc((100dvh - 270px)*1.777)))}
+#grid{display:grid;gap:2px;background:#1a0c05}.t{margin:0;padding:0;border:0;border-radius:0;background-repeat:no-repeat;min-width:0}.t.sel{outline:4px solid #fff;outline-offset:-4px;filter:brightness(1.3)}
+.full{display:block;width:100%;border-radius:8px;animation:in .8s}@keyframes in{from{opacity:0;transform:scale(.9)}}
+#thali{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 8px;max-width:520px;margin:12px auto;padding:40px 16px 24px;border:8px ridge #d9a441;border-radius:50% 50% 40px 40px/30% 30% 40px 40px;background:radial-gradient(circle at 50% 30%,#7b1e12ee,#2b0906ee);box-shadow:0 0 70px #ff8a0066}
+.d{position:relative;width:96px;height:100px;margin:0;padding:0;border:0;background:none}
+.d::after{content:"";position:absolute;left:8px;right:8px;bottom:8px;height:36px;border-radius:8px 8px 50% 50%/8px 8px 100% 100%;background:linear-gradient(#e8914a,#9a431c 45%,#4a1b0a);border-top:6px solid #f5b56b;box-shadow:0 8px 14px #000a}
+.d::before{content:"";position:absolute;left:36px;bottom:42px;width:24px;height:38px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:radial-gradient(circle at 50% 75%,#fff 0 18%,#ffe27a 35%,#ff8a1f 65%,#ff3d0000);opacity:.12;transform-origin:bottom}
+.d.on::before{opacity:1;filter:drop-shadow(0 0 16px #ffae00) drop-shadow(0 0 34px #ff7a00);animation:fl .25s infinite alternate;transform:scale(1.35)}@keyframes fl{to{transform:scale(1.25,1.45) rotate(3deg)}}
+#gal{max-width:420px;margin:18px auto}
+.fx{position:fixed;top:-30px;font-size:24px;animation:fall 3s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110dvh) rotate(600deg)}}
+#stars button.on{background:linear-gradient(#ffe08a,#e9952b);color:#3b1505}
+@media(max-width:700px){body{padding:4px 0;overflow-x:hidden}h1{font-size:28px}#msg{font-size:16px;margin:2px 8px}button,.f{font-size:14px;padding:6px 11px;margin:2px}
+.frame{padding:0;border-radius:0;margin:4px auto}.full{border-radius:0}#grid{gap:1px}}
+#list{position:fixed;inset:0;z-index:9;overflow:auto;background:#140806f5;padding:12px}#list[hidden]{display:none}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;max-width:960px;margin:auto}
+#cards button{margin:0;border-radius:12px;padding:5px;font-size:14px}#cards img{width:100%;height:96px;object-fit:contain;display:block}
+</style></head><body><div id="bg"></div>
+<h1>धरोहर रक्षक</h1>
+<nav><button id="all">🗂 तस्वीरों की सूची</button><button id="prev">⏮ पिछली</button><button id="help">❓ मदद</button><button id="full">⛶ फुल स्क्रीन</button><button id="fill">▣ स्क्रीन भरें</button><button id="snd">🔊 ध्वनि</button><label class="f">🖼️ अपनी फ़ोटो<input type="file" id="pic" accept="image/*" hidden></label><button id="re">↺ नया खेल</button><button id="exit">⏻ बाहर निकलें</button></nav>
+<div id="stars" role="group" aria-label="कठिनाई"></div><div id="msg" aria-live="polite"></div><div id="game"></div><div id="list" role="dialog" aria-label="तस्वीरों की सूची" hidden></div><div id="gal"></div>
+<script>
+const P=[["कोणार्क सूर्य मंदिर", "रथ के आकार में बना सूर्य देव का मंदिर।", "img/01.jpg"], ["आर्यभट", "इन्होंने ‘आर्यभटीय’ ग्रंथ लिखा।", "img/02.jpg"], ["हम्पी", "विट्ठल मंदिर परिसर का पत्थर का रथ प्रसिद्ध है।", "img/03.jpg"], ["गुरुकुल", "शिष्य गुरु के पास रहकर पढ़ते थे।", "img/04.jpg"], ["साँची स्तूप", "महान स्तूप अपने सुंदर तोरणों के लिए प्रसिद्ध है।", "img/05.jpg"], ["चरक", "चरक संहिता आयुर्वेद का प्रमुख ग्रंथ है।", "img/06.jpg"], ["कैलास मंदिर, एलोरा", "एक ही चट्टान को काटकर बना मंदिर।", "img/07.jpg"], ["पाणिनि", "इन्होंने संस्कृत व्याकरण का ग्रंथ अष्टाध्यायी रचा।", "img/08.jpg"], ["मीनाक्षी मंदिर", "मदुरै के ऊँचे रंगीन गोपुरम प्रसिद्ध हैं।", "img/09.jpg"], ["बौधायन", "इनके शुल्बसूत्र में वेदी बनाने की रेखागणित है।", "img/10.jpg"], ["नालंदा", "प्राचीन काल का महान शिक्षा केंद्र।", "img/11.jpg"], ["बृहदीश्वर मंदिर", "इसे राजराज चोल प्रथम ने बनवाया।", "img/12.jpg"], ["शून्य", "ब्रह्मगुप्त ने शून्य के साथ गणना के नियम लिखे।", "img/13.jpg"], ["खजुराहो", "चंदेल काल के मंदिर, बारीक मूर्तिकला के लिए प्रसिद्ध।", "img/14.jpg"], ["रानी की वाव", "पाटन की यह बावड़ी रानी उदयमति से जुड़ी है।", "img/15.jpg"], ["माधव", "संगमग्राम के माधव ने अनंत श्रेणियों पर काम किया।", "img/16.jpg"], ["मोढेरा सूर्य मंदिर", "गुजरात का मंदिर, सीढ़ीदार कुंड के लिए प्रसिद्ध।", "img/17.jpg"], ["लौह स्तंभ", "दिल्ली का यह स्तंभ सदियों से ज़ंग का सामना कर रहा है।", "img/18.jpg"], ["होयसलेश्वर मंदिर", "हलेबीडु की पत्थर की महीन नक्काशी।", "img/19.jpg"], ["शारदा पीठ", "कश्मीर का प्राचीन विद्या केंद्र।", "img/20.jpg"], ["सुश्रुत", "सुश्रुत संहिता में शल्य चिकित्सा का वर्णन है।", "img/21.jpg", 1.778], ["तक्षशिला", "प्राचीन काल का प्रसिद्ध शिक्षा केंद्र।", "img/22.jpg", 1.778], ["वल्लभी", "गुजरात का प्राचीन विद्या केंद्र।", "img/23.jpg", 1.778], ["विक्रमशिला", "राजा धर्मपाल से जुड़ा बौद्ध महाविहार।", "img/24.jpg", 1.778], ["अजंता", "इन गुफाओं के भित्तिचित्र प्रसिद्ध हैं।", "img/25.jpg", 1.778], ["कांची", "विद्या और मंदिरों का प्राचीन नगर।", "img/26.jpg", 1.778], ["मराठा किले", "सह्याद्रि के किले स्वराज्य की शान हैं।", "img/27.jpg", 1.778], ["पुष्पगिरि", "ओडिशा का प्राचीन बौद्ध विहार।", "img/28.jpg", 1.778], ["सिंधु नगर", "सीधी सड़कें और ढकी नालियाँ इसकी पहचान थीं।", "img/29.jpg", 1.778], ["योग", "पतंजलि का योगसूत्र योग का प्रमुख ग्रंथ है।", "img/30.jpg", 1.778], ["बदरीनाथ धाम", "अलकनंदा के किनारे बसा उत्तर का धाम।", "img/31.jpg", 1.0], ["द्वारका धाम", "पश्चिम का धाम, श्रीकृष्ण की नगरी।", "img/32.jpg", 1.0], ["रामेश्वरम धाम", "दक्षिण का धाम, समुद्र के पास।", "img/33.jpg", 1.0], ["तीर्थ यात्रा", "हिमालय के धाम की ओर बढ़ते यात्री।", "img/34.jpg", 1.778], ["चार धाम", "बदरीनाथ, द्वारका, पुरी और रामेश्वरम।", "img/35.jpg", 1.778], ["पुरी धाम", "जगन्नाथ रथ यात्रा के लिए प्रसिद्ध।", "img/36.jpg", 1.0], ["नंदगाँव", "ब्रज का गाँव, श्रीकृष्ण के बचपन से जुड़ा।", "img/37.jpg", 1.0], ["चार आश्रम", "ब्रह्मचर्य, गृहस्थ, वानप्रस्थ और संन्यास।", "img/38.jpg", 1.778], ["चिदंबरम नटराज मंदिर", "नृत्य करते शिव का धाम, पंचभूत में आकाश तत्व।", "img/39.jpg", 1.0], ["एकांबरेश्वर, कांची", "पंचभूत स्थलों में पृथ्वी तत्व।", "img/40.jpg", 1.0], ["जंबुकेश्वर", "तिरुचिरापल्ली के पास, पंचभूत में जल तत्व।", "img/41.jpg", 1.0], ["श्रीकालहस्ती", "आंध्र प्रदेश का धाम, पंचभूत में वायु तत्व।", "img/42.jpg", 1.0], ["अरुणाचलेश्वर", "तिरुवण्णामलाई का धाम, पंचभूत में अग्नि तत्व।", "img/43.jpg", 1.0], ["तुंगनाथ", "पंच केदार में सबसे ऊँचा धाम।", "img/44.jpg", 1.0], ["रुद्रनाथ", "चट्टान के साथ बना पंच केदार का धाम।", "img/45.jpg", 1.0], ["मध्यमहेश्वर", "हरे बुग्यालों के बीच पंच केदार का धाम।", "img/46.jpg", 1.0], ["कल्पेश्वर", "उर्गम घाटी का पंच केदार धाम।", "img/47.jpg", 1.0]];
+// स्तर: चार तस्वीरों के बाद एक दीप पहेली
+const LV=[];P.forEach((_,i)=>{LV.push(['tile',i]);if(i%4==3)LV.push(['diya',4+(i/4|0)])});
+const $=q=>document.querySelector(q),el=(t,c,x='')=>{const e=document.createElement(t);e.className=c;e.textContent=x;return e};
+let lv=0,sound=true,photo,ac,run=0;
+try{lv=+localStorage.getItem('rakshak2')||0}catch(e){}
+const save=()=>{try{localStorage.setItem('rakshak2',lv)}catch(e){}};
+function snd(f,t=0,d=.4){if(!sound)return;ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.frequency.value=f;g.gain.setValueAtTime(.2,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}
+const say=t=>$('#msg').textContent=t;
+const petals=()=>{for(let i=0;i<36;i++){const p=el('span','fx',['🌸','🌼','✨'][i%3]);p.style.left=Math.random()*96+'vw';p.style.animationDelay=Math.random()+'s';document.body.append(p);setTimeout(()=>p.remove(),4500)}};
+// क्रम: अनदेखी तस्वीरें पहले, ताकि सब दिखने से पहले कोई न दोहराए
+let order=[],seen=[],view=0;
+try{const d=JSON.parse(localStorage.getItem('rakshakOrder'));order=d.order;seen=d.seen}catch(e){}
+if(Array.isArray(order)&&order.length>P.length){order=[];seen=[]}
+const keep=()=>{try{localStorage.setItem('rakshakOrder',JSON.stringify({order,seen}))}catch(e){}};
+const solved=()=>LV.slice(0,lv).filter(x=>x[0]=='tile').length;
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+function reorder(){if(!Array.isArray(order))order=[];if(order.length<P.length)order=[...order,...mix([...P.keys()].filter(i=>!order.includes(i)))];const n=solved(),rest=order.slice(n),last=seen.at(-1);
+if(rest.length&&rest.every(i=>seen.includes(i)))seen=seen.filter(i=>!rest.includes(i));
+const next=[...mix(rest.filter(i=>!seen.includes(i))),...mix(rest.filter(i=>seen.includes(i)))];
+if(next.length>1&&next[0]==last)next.push(next.shift());order=[...order.slice(0,n),...next];keep()}
+function gallery(){const won=order.slice(0,solved()),box=$('#gal');if(!won.length){box.replaceChildren();return}
+view=(view+won.length)%won.length;const p=P[won[view]],m=el('img','full');m.src=p[2];m.alt=p[0];
+const go=d=>{const b=el('button','',d<0?'◀':'▶');b.setAttribute('aria-label',d<0?'पिछली तस्वीर':'अगली तस्वीर');b.onclick=()=>{view+=d;gallery()};return b};
+box.replaceChildren(el('div','',`📔 आपकी धरोहर ${view+1}/${won.length}: ${p[0]}`),m,go(-1),go(1))}
+let replay=null,back=0;
+function won(extra,free){const me=++run;if(free)replay=null;else{lv++;save();view=solved()-1}gallery();petals();[523,659,784,1047].forEach((f,i)=>snd(f,i*.15,.7));if(extra)$('#game').replaceChildren(extra);setTimeout(()=>me==run&&level(),extra?3800:2000)}
+const SIZE=[[3,3],[4,3],[4,4],[5,4],[6,4]];
+let star=2;try{star=+localStorage.getItem('rakshakStar')||2}catch(e){}
+function stars(){$('#stars').replaceChildren(...SIZE.map(([c,r],i)=>{const b=el('button',i+1==star?'on':'',`${'★'.repeat(i+1)} ${c*r}`);b.setAttribute('aria-label',`स्तर ${i+1}: ${c*r} टुकड़े`);b.setAttribute('aria-pressed',i+1==star);b.onclick=()=>{star=i+1;try{localStorage.setItem('rakshakStar',star)}catch(e){}photo=null;stars();level()};return b}))}
+function level(){const me=++run;gallery();$('#game').replaceChildren();
+if(replay!=null){$('#bg').style.backgroundImage=`url(${P[replay][2]})`;tiles(replay);say(`अभ्यास: ${P[replay][0]}`);return}
+if(lv>=LV.length){say('🏆 आप सच्चे धरोहर रक्षक हैं! सारी धरोहर सुरक्षित है।');petals();return}
+const[type,x]=LV[lv];$('#bg').style.backgroundImage=`url(${P[order[type=='tile'?x:Math.max(0,solved()-1)]][2]})`;
+if(type=='tile'){const i=order[x];if(!seen.includes(i)){seen.push(i);keep()}}type=='tile'?tiles(order[x]):diyas(x,me)}
+function skipButton(){const b=el('button','','⏭ छोड़ें');b.onclick=()=>{photo=null;if(replay!=null){replay=null;return level()}const x=LV[lv];if(x[0]=='tile'){const n=solved();order.push(...order.splice(n,1));keep()}else{lv++;save()}level()};return b}
+const tall=()=>window.innerWidth<=700&&window.innerHeight>window.innerWidth,room=()=>window.innerHeight-90;
+let fill=false;
+// खड़े mobile पर: चौड़ी तस्वीर घुमाएँ, और चाहें तो स्क्रीन के आकार में काटें
+function fit(src,R,done){const i=new Image();i.onload=()=>{const turn=R>1.1,w=turn?i.height:i.width,h=turn?i.width:i.height,A=fill?window.innerWidth/room():w/h,cw=Math.min(w,h*A),ch=cw/A,c=document.createElement('canvas');c.width=cw;c.height=ch;const g=c.getContext('2d');g.translate((cw-w)/2,(ch-h)/2);if(turn){g.translate(w,0);g.rotate(Math.PI/2)}g.drawImage(i,0,0);done({img:c.toDataURL('image/jpeg',.85),R:A})};i.src=src}
+function tiles(k,ready){
+if(!ready&&tall()){const me=run;return fit(photo||P[k][2],photo?1.777:P[k][3]||1.777,r=>{if(me==run)tiles(k,r)})}
+const[name,fact,src,shape=1.777]=P[k],R=ready?ready.R:photo?1.777:shape,orig=photo||src,img=ready?ready.img:orig,n=solved(),[c0,r0]=SIZE[star-1],cols=R<1?r0:c0,rows=R<1?c0:r0,N=cols*rows;
+say(`स्तर ${lv+1}/${LV.length}: ${photo?'आपकी तस्वीर':name} जोड़िए`);
+const f=el('div','frame'),g=el('div','');f.style.width=tall()?`${Math.min(window.innerWidth,room()*R)}px`:`min(100%,max(340px,calc((100dvh - 40px)*${R})))`;g.id='grid';g.style.gridTemplateColumns=`repeat(${cols},1fr)`;f.append(g);
+let a=[...Array(N).keys()],sel=null,done=false,old;try{old=JSON.parse(localStorage.getItem('rakshakCur'))}catch(e){}
+if(!photo&&replay==null&&old&&old.lv==lv&&old.k==k&&old.a.length==N){a=old.a;say(`▶ वहीं से जारी: स्तर ${lv+1}/${LV.length}, ${name}`)}else while(a.every((v,i)=>v==i))a.sort(()=>Math.random()-.5);
+const hold=()=>{if(!photo&&replay==null)try{localStorage.setItem('rakshakCur',JSON.stringify({lv,k,a}))}catch(e){}};hold();
+const draw=()=>g.replaceChildren(...a.map((v,i)=>{const b=el('button','t'+(i==sel?' sel':''));b.setAttribute('aria-label','टुकड़ा '+(i+1));
+b.style.cssText=`aspect-ratio:${R*rows/cols};background-image:url("${img}");background-size:${cols*100}% ${rows*100}%;background-position:${v%cols/(cols-1)*100}% ${(v/cols|0)/(rows-1)*100}%`;
+b.onclick=()=>{if(done)return;if(sel==null){sel=i;snd(330,0,.15)}else{[a[sel],a[i]]=[a[i],a[sel]];sel=null;snd(440,0,.2);hold()}draw();
+if(sel==null&&a.every((v,i)=>v==i)){done=true;const c=el('div','frame'),m=el('img','full');c.style.width=f.style.width;m.src=orig;m.alt=name;c.append(m);say(photo?'✨ शाबाश!':`✨ ${name}: ${fact}`);const free=!!photo||replay!=null;photo=null;won(c,free)}};return b}));draw();
+const peek=el('button','','👁 पूरी तस्वीर देखें');peek.onclick=()=>{const m=el('img','full');m.src=img;m.alt=name;g.hidden=true;f.append(m);setTimeout(()=>{m.remove();g.hidden=false},2500)};
+setTimeout(()=>f.scrollIntoView&&f.scrollIntoView({behavior:'smooth',block:'center'}),50);$('#game').append(f,peek,skipButton(),el('div','','दो टुकड़े बारी-बारी दबाकर जगह बदलें।'))}
+function diyas(n,me){n=Math.min(10,n+star-1);say(`स्तर ${lv+1}/${LV.length}: ${n} दीपों का क्रम याद रखिए`);const th=el('div','');th.id='thali';
+const seq=[...Array(n)].map(()=>Math.random()*n|0);let at=0,ready=false;
+const flash=i=>{d[i].classList.add('on');snd(300+i*70);setTimeout(()=>d[i].classList.remove('on'),480)};
+const d=[...Array(n)].map((_,i)=>{const b=el('button','d');b.setAttribute('aria-label','दीप '+(i+1));b.onclick=()=>{if(!ready)return;flash(i);if(i!=seq[at]){ready=false;say('क्रम टूट गया! दोबारा देखिए।');return setTimeout(show,900)}if(++at==n){ready=false;d.forEach(x=>x.classList.add('on'));say('✨ सारे दीप जल उठे!');won()}};th.append(b);return b});
+function show(){if(me!=run)return;ready=false;at=0;seq.forEach((i,k)=>setTimeout(()=>me==run&&flash(i),750*k+400));setTimeout(()=>{if(me==run){ready=true;say('अब उसी क्रम में दीप दबाइए।')}},750*n+500)}
+const r=el('button','','▶ क्रम देखें');r.onclick=()=>{ac&&ac.resume();show()};$('#game').append(th,r,skipButton())}
+$('#full').onclick=()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen?d.documentElement.requestFullscreen():say('इस phone पर browser का फुल स्क्रीन उपलब्ध नहीं है।')};
+$('#fill').onclick=e=>{fill=!fill;e.target.textContent=fill?'🖼 पूरी तस्वीर':'▣ स्क्रीन भरें';level()};
+let was=tall();window.addEventListener&&window.addEventListener('resize',()=>{if(tall()!=was){was=tall();level()}});
+function choose(k){photo=null;$('#list').hidden=true;const i=order.indexOf(k),n=solved();
+if(i<n)replay=k;else{replay=null;if(LV[lv][0]=='diya')lv++;[order[n],order[i]]=[order[i],order[n]];if(!seen.includes(k))seen.push(k);keep();save()}level()}
+$('#all').onclick=()=>{const done=new Set(order.slice(0,solved())),top=el('button','','✖ बंद करें'),g=el('div','');g.id='cards';top.onclick=()=>$('#list').hidden=true;
+P.forEach((p,k)=>{const b=el('button',''),m=el('img','');m.src=p[2];m.alt='';m.loading='lazy';b.append(m,el('span','',(done.has(k)?'✅ ':'')+p[0]));b.onclick=()=>choose(k);g.append(b)});
+$('#list').replaceChildren(el('div','',`कोई भी तस्वीर चुनें। ${done.size}/${P.length} पूरी हुईं।`),top,g);$('#list').hidden=false};
+$('#prev').onclick=()=>{const n=solved();if(!n)return say('अभी कोई पिछली तस्वीर नहीं है।');photo=null;back=replay==null?1:back%n+1;replay=order[n-back];level()};
+$('#help').onclick=()=>alert('दो टुकड़े बारी-बारी दबाकर उनकी जगह बदलें। ★ से कठिनाई चुनें। दीप पहेली में पहले “क्रम देखें” दबाएँ, फिर उसी क्रम में दीप दबाएँ। सूची या ⏮ से पुरानी तस्वीर फिर खेल सकते हैं।');
+$('#snd').onclick=e=>{sound=!sound;e.target.textContent=sound?'🔊 ध्वनि':'🔇 बंद'};
+$('#pic').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!LV[lv]||LV[lv][0]!='tile')return say('अपनी फ़ोटो तस्वीर वाली पहेली में चुनें।');const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=960;c.height=540;const s=Math.max(960/i.width,540/i.height);c.getContext('2d').drawImage(i,(960-i.width*s)/2,(540-i.height*s)/2,i.width*s,i.height*s);photo=c.toDataURL('image/jpeg',.82);level()};i.src=URL.createObjectURL(f)};
+$('#re').onclick=()=>{if(!confirm('प्रगति मिटाकर नया खेल शुरू करें?'))return;replay=null;lv=0;photo=null;view=0;save();reorder();level()};
+$('#exit').onclick=()=>{run++;say('🙏 धन्यवाद! प्रगति सहेज ली गई है। अब tab बंद कर सकते हैं।');const b=el('button','','वापस खेलें');b.onclick=level;$('#game').replaceChildren(b);window.close()};
+view=solved()-1;if(!Array.isArray(order)||!order.length)reorder();else if(order.length<P.length){for(const i of mix([...P.keys()].filter(i=>!order.includes(i))))order.splice(solved()+1+(Math.random()*(order.length-solved())|0),0,i);keep()}stars();level();
+</script></body></html>

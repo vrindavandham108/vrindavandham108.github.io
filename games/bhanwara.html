@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>भँवरा (लट्टू) | धरोहर</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Yatra+One&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fdf0d5;font:17px/1.6 Hind,system-ui,sans-serif;text-align:center;padding:50px 10px 10px;background:radial-gradient(circle at 50% -10%,#7a1e63,#2b1055 40%,#12082a 80%) fixed}
+h1{font:400 clamp(40px,10vw,66px)/1.3 'Yatra One',Hind,serif;color:#ffc95c;margin:0;text-shadow:0 0 24px #ff9d2e99,0 4px 0 #8f1048}
+svg{display:block;width:clamp(290px,calc(100dvh - 330px),520px);max-width:100%;margin:8px auto;border:7px ridge #ffc95c;border-radius:24px;background:linear-gradient(#ff9d5c,#ffd98a 68%,#a9642c 68%,#6f3a18)}
+#bar{position:relative;height:22px;max-width:420px;margin:10px auto;border-radius:20px;border:2px solid #ffc95c;background:linear-gradient(90deg,#a32438 30%,#f29b1d 30% 42%,#2fbf7f 42% 58%,#f29b1d 58% 70%,#a32438 70%)}
+#dot{position:absolute;top:-6px;width:8px;height:30px;margin-left:-4px;border-radius:6px;background:#fff}
+.o{font:600 21px Hind,sans-serif;padding:10px 40px;border-radius:40px;border:2px solid #ffc95c;background:linear-gradient(#ffd978,#f29b1d);color:#3b0d35;cursor:pointer;touch-action:manipulation}
+#msg{max-width:540px;margin:8px auto;padding:10px;border:2px solid #ffc95c;border-radius:18px;background:#251248}
+#s{margin:4px;font-size:19px;color:#ffc95c}
+details{position:fixed;top:8px;right:8px;z-index:5;padding:6px 10px;max-width:min(320px,92vw);text-align:left;border:2px solid #ffc95c;border-radius:14px;background:#251248}
+summary{list-style:none;cursor:pointer;font-size:22px;text-align:right}summary::-webkit-details-marker{display:none}
+</style></head><body>
+<details><summary aria-label="जानकारी">ℹ️</summary><p><b>कैसे खेलें:</b><br>1. सफ़ेद निशान हरे हिस्से में आए तो “डोरी खींचो” दबाएँ।<br>2. लट्टू घूमेगा। निशान चलता रहेगा, हरे या नारंगी हिस्से में “फटका दो” दबाकर रफ़्तार बढ़ाएँ।<br>3. लाल हिस्से में दबाया तो लट्टू लड़खड़ाएगा।</p><p><b>जीत:</b> जिसका लट्टू सबसे देर घूमे। दोस्त बारी-बारी से खेलें।</p></details>
+<h1>भँवरा</h1><p id="s"></p>
+<svg viewBox="0 0 300 260" aria-label="घूमता लट्टू">
+<ellipse id="sh" cx="150" cy="212" rx="50" ry="9" fill="#0005"/>
+<g id="top"><path d="M147 55h6v30h-6z" fill="#5a2e12"/><path id="body" d="M95 115q0-35 55-35t55 35q-5 45-55 85-50-40-55-85z" fill="#c2185b" stroke="#3b0d35" stroke-width="3"/>
+<g fill="none" stroke-width="9"><path id="r1" d="M97 112q53 24 106 0" stroke="#ffc95c" stroke-dasharray="16 9"/><path id="r2" d="M105 142q45 22 90 0" stroke="#2fd0c0" stroke-dasharray="12 8"/><path id="r3" d="M124 170q26 12 52 0" stroke="#fff0cf" stroke-dasharray="8 6"/></g>
+<path d="M145 196h10l-5 17z" fill="#ccc"/></g></svg>
+<div id="bar"><div id="dot"></div></div>
+<button class="o" id="go">डोरी खींचो</button><div id="msg" aria-live="polite"></div>
+<script>
+const $=q=>document.querySelector(q),say=t=>$('#msg').textContent=t,go=$('#go');
+let phase='aim',power=0,time=0,best=0,pos=0,ang=0,off=0,tilt=0,last=performance.now(),cool=0;
+const hud=()=>$('#s').textContent=`समय ${time.toFixed(1)} से. | सबसे अच्छा ${best.toFixed(1)} से.`;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;cool-=dt;
+if(phase!='done'){pos+=dt*(1.6+time*.04);const x=50+50*Math.sin(pos*2);$('#dot').style.left=x+'%';off=x}
+if(phase=='spin'){time+=dt;power-=dt*(7+time*.35);ang+=power*dt*6;tilt=Math.max(0,45-power)*.4*Math.sin(now/130);['#r1','#r2','#r3'].forEach(q=>$(q).style.strokeDashoffset=-ang);if(power<=0){phase='done';best=Math.max(best,time);tilt=78;go.textContent='फिर से खेलें';say(`लट्टू थककर सो गया! 😴 ${time.toFixed(1)} सेकंड घूमा।`)}hud()}
+$('#top').setAttribute('transform',`rotate(${tilt} 150 213)`);requestAnimationFrame(frame)}
+function reset(){phase='aim';time=0;power=0;tilt=0;go.textContent='डोरी खींचो';say('निशान हरे में आए तो खींचो!');hud()}
+go.onclick=()=>{const d=Math.abs(off-50);
+if(phase=='aim'){phase='spin';power=Math.max(30,100-d*1.5);go.textContent='फटका दो';say(d<8?'ज़बरदस्त खिंचाव! 🌀':'लट्टू घूम पड़ा!')}
+else if(phase=='spin'){if(cool>0)return;cool=1.2;if(d<20){power=Math.min(100,power+(d<8?22:12));say(d<8?'सटीक फटका! ✨':'ठीक है! 👍')}else{power-=15;say('अरे! लट्टू डगमगाया। 🙈')}}
+else reset()};
+reset();requestAnimationFrame(frame);
+</script><script src="../common.js"></script></body></html>

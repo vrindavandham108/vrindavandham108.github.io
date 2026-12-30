@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>गिल्ली-डंडा | धरोहर</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Yatra+One&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fdf0d5;font:17px/1.6 Hind,system-ui,sans-serif;text-align:center;padding:52px 10px 10px;background:radial-gradient(circle at 50% -10%,#7a1e63,#2b1055 40%,#12082a 80%) fixed}
+h1{font:400 clamp(38px,9vw,64px)/1.3 'Yatra One',Hind,serif;color:#ffc95c;margin:0;text-shadow:0 0 24px #ff9d2e99,0 4px 0 #8f1048}
+svg{display:block;width:100%;max-width:640px;margin:10px auto;border:7px ridge #ffc95c;border-radius:24px;box-shadow:0 0 50px #ffb22466;background:linear-gradient(#ff9d5c,#ffd98a 70%,#a9642c 70%,#6f3a18)}
+.o{font:600 22px Hind,sans-serif;padding:12px 44px;border-radius:40px;border:2px solid #ffc95c;background:linear-gradient(#ffd978,#f29b1d);color:#3b0d35;cursor:pointer;box-shadow:0 5px 0 #9a5608}
+.o:disabled{opacity:.5}
+#msg{max-width:540px;margin:14px auto;padding:10px;border:2px solid #ffc95c;border-radius:18px;background:#251248}
+#s{font-size:19px;color:#ffc95c;margin:4px}
+details{position:fixed;top:8px;right:8px;z-index:5;padding:6px 10px;max-width:min(320px,92vw);text-align:left;border:2px solid #ffc95c;border-radius:14px;background:#251248}
+summary{list-style:none;cursor:pointer;font-size:22px;text-align:right}summary::-webkit-details-marker{display:none}
+</style></head><body>
+<details><summary aria-label="जानकारी">ℹ️</summary><p><b>कैसे खेलें:</b><br>1. “उछालो” दबाएँ, गिल्ली हवा में उठेगी।<br>2. जब वह पीले घेरे में आए, “मारो” दबाएँ।<br>घेरे के बीच में लगी तो गिल्ली सबसे दूर जाएगी।</p><p><b>जीत:</b> 5 बारियों में सबसे ज़्यादा कुल दूरी। दोस्तों के साथ बारी-बारी से खेलकर अंक मिलाएँ।</p></details>
+<h1>गिल्ली-डंडा</h1><p id="s"></p>
+<svg viewBox="0 0 400 260" aria-label="गिल्ली-डंडा का मैदान">
+<circle cx="90" cy="100" r="28" fill="#fff6" stroke="#fff200" stroke-width="3" stroke-dasharray="7 5"/>
+<g id="danda" style="transform-origin:42px 120px;transition:transform .15s"><path d="M42 120L48 190" stroke="#5a2e12" stroke-width="9" stroke-linecap="round"/></g>
+<path id="gilli" d="M-18 0L-9-6H9L18 0 9 6H-9Z" fill="#e8b36a" stroke="#4a2408" stroke-width="2"/>
+<text id="d" x="250" y="60" font-size="30" font-weight="600" text-anchor="middle" fill="#5a1038"></text>
+</svg>
+<button class="o" id="go">उछालो</button><div id="msg" aria-live="polite"></div>
+<script>
+const $=q=>document.querySelector(q),say=t=>$('#msg').textContent=t,go=$('#go');
+let turn=0,total=0,best=0,phase='ready',t0,x=90,y=180;
+const set=(a,b,r=0)=>{x=a;y=b;$('#gilli').setAttribute('transform',`translate(${a} ${b}) rotate(${r})`)};
+const hud=()=>$('#s').textContent=`बारी ${Math.min(turn+1,5)}/5 | कुल ${total} गज़ | सबसे अच्छा ${best}`;
+function ready(){phase='ready';set(90,180);$('#danda').style.transform='';$('#d').textContent='';go.disabled=false;go.textContent='उछालो'}
+function toss(now){if(phase!='air')return;const t=(now-t0)/1000*(1+turn*.12),h=260*t-200*t*t;set(90,180-h,t*300);if(h<0&&t>.2)return result(0);requestAnimationFrame(toss)}
+function result(dist){phase='done';turn++;total+=dist;best=Math.max(best,dist);$('#d').textContent=dist?dist+' गज़!':'';
+say(dist>80?'वाह! गिल्ली पड़ोसी के आँगन में! 🏏':dist>30?'अच्छा शॉट! 👏':dist?'बस छू भर गई। 😄':'चूक गए! गिल्ली हँस रही है। 🙈');hud();go.disabled=false;go.textContent=turn<5?'अगली बारी':'नया खेल';if(turn==5)say(`खेल पूरा! 🏆 कुल ${total} गज़।`)}
+function fly(dist){phase='fly';go.disabled=true;const sx=x,sy=y,start=performance.now();(function f(now){const k=Math.min(1,Math.max(0,(now-start)/900));set(sx+(70+dist*2.2)*k,sy+(185-sy)*k-Math.sin(k*Math.PI)*(40+dist),k*900);k<1?requestAnimationFrame(f):result(dist)})(start)}
+go.onclick=()=>{if(phase=='ready'){phase='air';t0=performance.now();go.textContent='मारो!';say('घेरे में आते ही मारो!');requestAnimationFrame(toss)}
+else if(phase=='air'){$('#danda').style.transform='rotate(-105deg)';const off=Math.abs(y-100);off>28?result(0):fly(Math.round(110-off*3))}
+else{if(turn==5){turn=0;total=0;hud()}ready();say('गिल्ली तैयार है।')}};
+hud();ready();say('“उछालो” दबाकर शुरू करें।');
+</script><script src="../common.js"></script></body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>लगोरी (पिट्ठू) | धरोहर</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Yatra+One&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fdf0d5;font:17px/1.6 Hind,system-ui,sans-serif;text-align:center;padding:10px;background:radial-gradient(circle at 50% -10%,#7a1e63,#2b1055 40%,#12082a 80%) fixed}
+h1{font:400 clamp(40px,10vw,66px)/1.3 'Yatra One',Hind,serif;color:#ffc95c;margin:0;text-shadow:0 0 24px #ff9d2e99,0 4px 0 #8f1048}
+h1::before,h1::after{content:"🪔";font-size:.55em;margin:0 12px}
+#f{position:relative;height:clamp(300px,calc(100dvh - 300px),480px);max-width:560px;margin:8px auto;border:6px ridge #ffc95c;border-radius:140px 140px 18px 18px/70px 70px 18px 18px;overflow:hidden;background:linear-gradient(#ff9d5c,#ffd98a 55%,#b9772f 55%,#7b431d)}
+.st{position:absolute;height:34px;border-radius:50%;border:2px solid #3b1b08;background:radial-gradient(circle at 40% 30%,#e8dccb,#7d6a58);box-shadow:0 5px 6px #0006;transform:translateX(-50%);transition:left .4s,bottom .4s;color:#2a1408;font:600 14px Hind;cursor:pointer;padding:0}
+#aim{position:absolute;top:30%;font-size:42px;transform:translateX(-50%)}
+.o{font:600 20px Hind,sans-serif;margin:4px;padding:10px 34px;border-radius:30px;border:2px solid #ffc95c;background:linear-gradient(#ffd978,#f29b1d);color:#3b0d35;cursor:pointer}
+#msg{max-width:540px;margin:8px auto;padding:10px;border:2px solid #ffc95c;border-radius:18px;background:#251248}
+#s{margin:4px;font-size:19px;color:#ffc95c}
+</style></head><body>
+<h1>लगोरी</h1>
+<p id="s"></p><div id="f"></div><div id="msg" aria-live="polite"></div>
+<button class="o" id="go">गेंद फेंकें</button>
+<p><small>1. जब 🔴 गेंद पत्थरों के ठीक ऊपर आए, “गेंद फेंकें” दबाएँ।<br>2. पत्थर बिखरेंगे। सबसे बड़े से सबसे छोटे तक, एक-एक करके दबाकर जमाएँ।<br>3. समय ख़त्म होने से पहले सातों जम गए तो आप जीते। हर दौर तेज़ होता है।</small></p>
+<script>
+const $=q=>document.querySelector(q),say=t=>$('#msg').textContent=t,f=$('#f'),go=$('#go');
+let level=1,score=0,phase='aim',x=10,dir=1,next=0,left=0,stones=[],timer;
+const hud=()=>$('#s').textContent=`दौर ${level} | अंक ${score}`+(phase=='build'?` | ⏱ ${left.toFixed(1)}`:'');
+const stack=(s,i)=>{s.style.left='50%';s.style.bottom=30+i*26+'px'};
+function reset(){clearInterval(timer);phase='aim';next=0;x=10;
+f.innerHTML='<div id="aim">🔴</div>';
+stones=Array.from({length:7},(_,i)=>{const s=document.createElement('button');s.className='st';s.style.width=130-i*13+'px';s.setAttribute('aria-label','पत्थर, आकार '+(7-i));stack(s,i);s.onclick=()=>build(i);f.append(s);return s});
+go.hidden=false;go.textContent='गेंद फेंकें';say('निशाना लगाइए!');hud();
+timer=setInterval(()=>{x+=dir*(1.2+level*.4);if(x>90||x<10)dir=-dir;$('#aim').style.left=x+'%'},30)}
+function throwBall(){clearInterval(timer);const a=$('#aim');a.style.top='68%';a.style.transition='top .25s';
+if(Math.abs(x-50)>12){say('चूक गए! 😅 गेंद हवा खाने चली गई।');phase='lost';go.textContent='फिर कोशिश करें';return}
+phase='build';go.hidden=true;left=Math.max(4,11-level);
+const spots=[8,22,36,50,64,78,92].sort(()=>Math.random()-.5);
+stones.forEach((s,i)=>{s.style.left=Math.min(84,Math.max(16,spots[i]))+'%';s.style.bottom=10+(i%3)*48+Math.random()*20+'px'});
+say('धड़ाम! 💥 सबसे बड़ा पत्थर पहले जमाइए।');hud();
+timer=setInterval(()=>{left-=.1;hud();if(left<=0){clearInterval(timer);phase='lost';go.hidden=false;go.textContent='फिर से खेलें';say(`पकड़े गए! 🏃 गेंद पीठ पर पड़ी। आपके अंक: ${score}`);level=1;score=0}},100)}
+function build(i){if(phase!='build')return;
+if(i!=next){left-=1;say('यह नहीं! इससे बड़ा पत्थर बाकी है। (-1 सेकंड) 🙈');return}
+stack(stones[i],next++);
+if(next==7){clearInterval(timer);score+=Math.ceil(left*10);level++;phase='won';say('लगोरी! 🏆🌸 सातों पत्थर जम गए।');go.hidden=false;go.textContent='अगला दौर';hud()}}
+go.onclick=()=>phase=='aim'?throwBall():reset();reset();
+</script><script src="../common.js"></script></body></html>

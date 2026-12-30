@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ज्ञान चौपड़ | धरोहर</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Yatra+One&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff4da;--card:#fffdf6;--ink:#24113a;--h:#8f1048;--gold:#d99a12;--a:#f6dc9c;--b:#fbeac2}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#161230;--card:#241d45;--ink:#f1e7d4;--h:#ffc95c;--a:#33295c;--b:#2a2250}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Hind,system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:16px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+header{width:100%;text-align:center}
+h1{font:400 clamp(34px,8vw,58px)/1.3 'Yatra One',Hind,serif;color:var(--h);margin:0}
+header p{margin:0}
+.frame{flex:1 1 340px;max-width:600px;margin:auto;padding:10px;border:3px double var(--gold);border-radius:160px 160px 10px 10px/70px 70px 10px 10px;background:var(--h);padding-top:44px}
+#board{position:relative;aspect-ratio:1;container-type:inline-size}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);height:100%}
+.c{background:var(--a);border:1px solid #d99a1266;font-size:2.2cqw;padding:0 3px;line-height:1.8;overflow:hidden}
+.c:nth-child(even){background:var(--b)}
+.c b{display:block;text-align:center;font-size:2.4cqw;line-height:1.3}
+.up b{color:#14794f}.dn b{color:#d23a32}.end{background:var(--gold)!important;color:#24113a}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.t{position:absolute;width:6%;aspect-ratio:1;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 5px #0008;transition:left .2s,top .2s;z-index:2}
+aside{flex:1 1 260px;text-align:center}
+button{font:600 17px Hind,sans-serif;border:2px solid var(--gold);border-radius:30px;padding:8px 18px;background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--h);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+#go{background:var(--h);color:var(--bg);font-size:21px;margin:8px}
+#kaudi{display:flex;justify-content:center;gap:6px;margin:14px}
+#kaudi i{width:26px;height:36px;border-radius:50%;background:#c9a574;border:2px solid #7a5a32}
+#kaudi i.o{background:radial-gradient(ellipse 3px 14px,#4a2e12 90%,#0000),#fff3dc}
+#msg{background:var(--card);border-top:4px solid var(--gold);border-radius:8px;padding:14px;min-height:150px}
+#msg h2{font:400 26px 'Yatra One',Hind,serif;color:var(--h);margin:0}
+@media(prefers-reduced-motion:reduce){.t{transition:none}}
+
+:root{color-scheme:dark;--bg:#170b33;--card:#2a1650;--ink:#fdf0d5;--h:#ffc95c}
+body{min-height:100vh;background:radial-gradient(circle at 50% -10%,#7a1e63,#2b1055 40%,#12082a 80%) fixed}
+h1{font-size:clamp(42px,10vw,76px);text-shadow:0 0 24px #ff9d2e99,0 4px 0 #8f1048}
+h1::before,h1::after{content:"🪔";font-size:.55em;margin:0 14px}
+.frame{background:linear-gradient(160deg,#c2185b,#6a0f49);border:6px ridge #ffc95c;box-shadow:0 0 50px #ffb22455,0 18px 40px #0009;position:relative}
+.frame::before{content:"🌼🍃🌼🍃🌼🍃🌼🍃🌼";position:absolute;top:8px;left:0;right:0;text-align:center;letter-spacing:4px}
+.c{background:#ffe8b0;color:#3b1650;border:1px solid #a8741a;box-shadow:inset 0 0 8px #fff9}
+.c:nth-child(3n){background:#ffd0c2}.c:nth-child(3n+1){background:#d6f0d2}.c:nth-child(7n){background:#e4d6ff}
+.c b{font-weight:600}.end{background:radial-gradient(#fff7c2,#ffb224)!important}
+.t{width:7.4%;display:grid;place-items:center;font-size:4.2cqw;border:3px solid #fff}
+.t.now{animation:hop .9s infinite;z-index:3}@keyframes hop{50%{transform:translateY(-22%) scale(1.12)}}
+#kaudi i{width:30px;height:42px;box-shadow:0 5px 8px #0007;animation:toss .5s}@keyframes toss{from{transform:translateY(-24px) rotate(220deg)}}
+#go{background:linear-gradient(#ffd978,#f29b1d);color:#3b0d35;box-shadow:0 5px 0 #9a5608;font-size:23px;padding:10px 34px}
+#msg{background:linear-gradient(#3a1d66,#251248);border:2px solid #ffc95c;border-radius:18px;box-shadow:0 8px 24px #0007}
+.petal{position:fixed;top:-30px;font-size:24px;animation:fall 3s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(500deg)}}
+@media(prefers-reduced-motion:reduce){.t,.t.now,#kaudi i{animation:none}.petal{display:none}}
+</style></head><body data-ludo="1"><main>
+<header><h1>ज्ञान चौपड़</h1><p>सद्गुण ऊपर उठाते हैं, दोष नीचे गिराते हैं। लक्ष्य है 100, मोक्ष।</p></header>
+<div class="frame"><div id="board"><div id="grid"></div><svg viewBox="0 0 100 100"></svg></div></div>
+<aside>
+<button id="n1">एक खिलाड़ी</button> <button id="n2">दो</button> <button id="n3">तीन</button> <button id="n4">चार खिलाड़ी</button>
+<p id="turn" aria-live="polite"></p>
+<div id="kaudi" aria-hidden="true"></div>
+<button id="go">कौड़ी फेंकें</button>
+<div id="msg" aria-live="polite"></div>
+<p><small>छह कौड़ियाँ: जितनी खुली, उतने घर। एक भी न खुले या छहों खुलें तो 6 घर और एक बारी और। यह पारंपरिक खेल का आधुनिक रूप है।</small></p>
+</aside></main>
+<script>
+const L={4:[25,'विद्या','विद्या हर जगह साथ देती है।'],13:[46,'सत्य','सच पर टिका भरोसा लंबे समय तक रहता है।'],33:[52,'दान','बाँटने से मन बड़ा होता है।'],42:[63,'धैर्य','धीरज रखने वाला कठिन समय पार करता है।'],50:[91,'क्षमा','क्षमा मन का बोझ उतार देती है।'],62:[81,'विनय','विनम्र व्यक्ति सीखता रहता है।']},
+S={27:[5,'निद्रा','बस पाँच मिनट और… और अवसर निकल गया! 😴'],40:[22,'तन्द्रा','आँखें खुली, दिमाग़ छुट्टी पर! 🥱'],57:[36,'भय','अपनी ही परछाईं से डरकर भागे! 👻'],74:[47,'क्रोध','नाक पर ग़ुस्सा, पैर के नीचे साँप! 😤'],89:[68,'आलस्य','चादर इतनी प्यारी थी कि मंज़िल भूल गए! 🛌'],97:[61,'दीर्घसूत्रता','“कल करूँगा” बोलते-बोलते कल ही निकल गया! 📅'],66:[14,'मोह','मोह ने पकड़ा, बोला: थोड़ी देर और रुक जाओ! 🥺'],85:[24,'लोभ','एक लड्डू और के चक्कर में पूरी थाली गई! 🍬'],99:[8,'अहंकार','“मैं तो जीत ही गया!” जी नहीं। 😌 सीधे नीचे!']};
+const $=q=>document.querySelector(q),board=$('#board'),grid=$('#grid'),svg=$('svg'),go=$('#go'),names=['मोर','हाथी','बाघ','बंदर'],pic=['🦚','🐘','🐅','🐒'],col=['#1769c2','#8a5bd1','#d9661f','#14794f'];
+const xy=n=>{const r=(n-1)/10|0,c=(n-1)%10;return[(r%2?9-c:c)*10+5,95-r*10]};
+for(let r=9;r>=0;r--)for(let c=0;c<10;c++){const n=r*10+(r%2?10-c:c+1),q=L[n]||S[n],d=document.createElement('div');d.className='c '+(L[n]?'up':S[n]?'dn':'')+(n==100?' end':'');d.innerHTML=n+(q?`<b>${q[1]}</b>`:n==100?'<b>मोक्ष</b>':'');grid.append(d)}
+let art='';
+for(const k in L){const[a,b]=xy(+k),[c,d]=xy(L[k][0]),l=Math.hypot(c-a,d-b),x=-(d-b)/l*1.6,y=(c-a)/l*1.6;
+for(const s of[1,-1])art+=`<path d="M${a+x*s} ${b+y*s}L${c+x*s} ${d+y*s}" stroke="#14794f" stroke-width=".8"/>`;
+for(let i=1,m=l/4|0;i<m;i++){const px=a+(c-a)*i/m,py=b+(d-b)*i/m;art+=`<path d="M${px+x} ${py+y}L${px-x} ${py-y}" stroke="#14794f" stroke-width=".6"/>`}}
+for(const k in S){const[a,b]=xy(+k),[c,d]=xy(S[k][0]),p=`M${a} ${b}C${a+14} ${b+(d-b)*.35} ${c-14} ${b+(d-b)*.65} ${c} ${d}`;
+art+=`<path d="${p}" fill="none" stroke="#c22f4a" stroke-width="2" stroke-linecap="round"/><path d="${p}" fill="none" stroke="#ffd36a" stroke-width=".5" stroke-dasharray="1 2"/><circle cx="${a}" cy="${b}" r="2" fill="#c22f4a"/><circle cx="${a}" cy="${b}" r=".6" fill="#fff"/>`}
+svg.innerHTML=`<g opacity=".8">${art}</g>`;
+let sixes,from,pos,turn,count=1,over,busy,tok=[];
+const wait=()=>new Promise(r=>setTimeout(r,220));
+const say=(h,t)=>$('#msg').innerHTML=`<h2>${h}</h2><p>${t}</p>`;
+function place(i){const[x,y]=xy(pos[i]||1);tok[i].style.left=x-3.7+(i%2?1.8:-1.8)*(count>1)+'%';tok[i].style.top=y-3.7+(i>1?1.8:-1.8)*(count>2)+'%';tok[i].style.opacity=pos[i]?1:.5}
+const label=()=>(tok.forEach((t,i)=>t.classList.toggle('now',!over&&i==turn)),$('#turn').textContent=over?'':`${names[turn]} की बारी। ${names.slice(0,count).map((n,i)=>n+': '+pos[i]).join(', ')}`);
+const shells=k=>$('#kaudi').innerHTML=Array.from({length:6},(_,i)=>`<i class="${i<k?'o':''}"></i>`).join('');
+function start(n){if(busy)return;count=n;pos=Array(n).fill(0);turn=0;sixes=0;from=0;over=false;tok.forEach(t=>t.remove());tok=[];for(let i=0;i<n;i++){const t=document.createElement('div');t.className='t';t.style.background=col[i];t.textContent=pic[i];board.append(t);tok.push(t);place(i)}go.disabled=false;shells(0);label();say('यात्रा आरंभ','कौड़ी फेंकें और पहला क़दम रखें।')}
+const lock=x=>[1,2,3,4].forEach(n=>$('#n'+n).disabled=x);
+const party=()=>{for(let i=0;i<50;i++){const p=document.createElement('span');p.className='petal';p.textContent=['🌸','🌼','🌺','✨'][i%4];p.style.left=Math.random()*97+'vw';p.style.animationDelay=Math.random()*2+'s';document.body.append(p);setTimeout(()=>p.remove(),5500)}};
+go.onclick=async()=>{busy=true;go.disabled=true;lock(true);
+let open=0;for(let i=0;i<6;i++)open+=Math.random()<.5;shells(open);const v=open||6,i=turn;
+if(!sixes)from=pos[i];sixes=v==6?sixes+1:0;
+if(sixes==3){pos[i]=from;place(i);say('लालच बुरी बला! 🙈','लगातार तीन छक्के? कौड़ियों को शक हो गया। वापस वहीं, जहाँ से बारी शुरू हुई।')}
+else{say(v+' घर','');let dir=1;for(let s=0;s<v;s++){if(pos[i]==100)dir=-1;pos[i]+=dir;place(i);await wait()}
+if(dir<0)say('उछलकर वापस! 🤸','मोक्ष ज़बरदस्ती नहीं मिलता। ठीक गिनती चाहिए।');
+const u=L[pos[i]],q=u||S[pos[i]];if(q){await wait();say((u?'सद्गुण: ':'दोष: ')+q[1],q[2]);pos[i]=q[0];place(i)}
+pos.forEach((p,j)=>{if(j!=i&&p==pos[i]&&p<100){pos[j]=Math.max(1,p-10);place(j);say('धक्का-मुक्की! 💥',names[i]+' ने कहा “थोड़ा खिसको!” और '+names[j]+' 10 घर पीछे।')}})}
+if(pos[i]==100){over=true;say('मोक्ष 🪷',pic[i]+' '+names[i]+' की जय! बाकी सब, फिर से कोशिश करें। 😄');party()}
+else if(v<6||sixes==3){turn=(turn+1)%count;sixes=0}
+busy=false;go.disabled=over;lock(false);label()};
+$('#n1').onclick=()=>start(1);$('#n2').onclick=()=>start(2);$('#n3').onclick=()=>start(3);$('#n4').onclick=()=>start(4);start(1);
+</script><script src="../common.js"></script></body></html>

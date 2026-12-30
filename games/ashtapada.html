@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>अष्टापद | धरोहर</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Yatra+One&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fdf0d5;font:17px/1.6 Hind,system-ui,sans-serif;text-align:center;padding:16px;background:radial-gradient(circle at 50% -10%,#7a1e63,#2b1055 40%,#12082a 80%) fixed}
+h1{font:400 clamp(40px,10vw,70px)/1.3 'Yatra One',Hind,serif;color:#ffc95c;margin:0;text-shadow:0 0 24px #ff9d2e99,0 4px 0 #8f1048}
+#b{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:520px;margin:14px auto;padding:12px;border:6px ridge #ffc95c;border-radius:20px;background:linear-gradient(160deg,#c2185b,#6a0f49);box-shadow:0 0 50px #ffb22455}
+.c{aspect-ratio:1;border-radius:8px;background:#ffe8b0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;min-width:0;overflow:hidden}
+.in{background:#d6f0d2}.safe{background:repeating-conic-gradient(from 45deg,#ffc95c 0 25%,#ffe8b0 0 50%)}.mid{background:radial-gradient(#fff7c2,#ffb224)}
+.t{width:44%;aspect-ratio:1;margin:2%;padding:0;border-radius:50%;border:2px solid #fff;font-size:clamp(11px,3.8vw,22px);line-height:1}
+.c:has(.t:nth-child(5)) .t{width:29%;font-size:clamp(9px,2.4vw,15px)}
+.t.can{cursor:pointer;border:3px solid #111;animation:p .8s infinite}@keyframes p{50%{transform:scale(1.18)}}
+@media(prefers-reduced-motion:reduce){.t.can{animation:none}}
+.o{font:600 16px Hind,sans-serif;margin:4px;padding:8px 16px;border-radius:30px;border:2px solid #ffc95c;background:#2a1650;color:#fdf0d5;cursor:pointer}
+#go{background:linear-gradient(#ffd978,#f29b1d);color:#3b0d35;font-size:21px}#go:disabled{opacity:.5}
+#k{font-size:34px;min-height:54px;letter-spacing:8px}
+#msg{max-width:520px;margin:10px auto;padding:12px;border:2px solid #ffc95c;border-radius:18px;background:#251248}
+
+body{padding:10px max(10px,env(safe-area-inset-right))}
+h1{font-size:clamp(36px,8vw,60px)}h1::before,h1::after{content:"🪔";font-size:.55em;margin:0 12px}
+main{display:grid;justify-items:center;margin:auto;max-width:1000px}
+aside{width:100%;max-width:520px}
+#b{width:clamp(320px,calc(100dvh - 320px),520px);max-width:100%;margin:8px auto;position:relative;padding:34px 10px 10px;border-radius:120px 120px 18px 18px/60px 60px 18px 18px;gap:3px;box-shadow:0 0 60px #ffb22466,0 18px 40px #000a}
+#b::before{content:"🌼🍃🌼🍃🌼🍃🌼";position:absolute;top:5px;left:0;right:0;letter-spacing:4px;font-size:16px}
+.c{position:relative;container-type:inline-size;border:2px solid #b9801c;box-shadow:inset 0 0 0 3px #fff8,0 3px 6px #0006}
+.mid::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;font-size:62cqw;opacity:.45;pointer-events:none}
+.t{font-size:23cqw!important;box-shadow:0 3px 6px #0008;z-index:1}.c:has(.t:nth-child(5)) .t{font-size:15cqw!important}
+#go{box-shadow:0 5px 0 #9a5608;padding:10px 34px}
+#k{animation:none;min-height:50px}#msg{background:linear-gradient(#3a1d66,#251248);box-shadow:0 8px 24px #0007}
+@media(min-width:860px){main{grid-template-columns:auto 340px;justify-content:center;align-items:center;gap:32px}
+#b{width:clamp(380px,calc(100dvh - 150px),600px)}}
+</style></head><body data-ludo="1">
+<h1>अष्टापद</h1>
+<main><div id="b"></div>
+<aside><div><button class="o" data-n="c">कंप्यूटर के साथ</button><button class="o" data-n="2">2 खिलाड़ी</button><button class="o" data-n="3">3 खिलाड़ी</button><button class="o" data-n="4">4 खिलाड़ी</button></div>
+<div id="k" aria-hidden="true"></div>
+<button class="o" id="go">कौड़ी फेंकें</button>
+<div id="msg" aria-live="polite"></div>
+<p><small>अष्टापद के मूल नियम पक्के तौर पर ज्ञात नहीं हैं; यह नया बनाया रूप है। गोटी बाहरी घेरे से घूमकर भीतर के घेरों से बीच तक जाती है। भीतर जाने से पहले कम से कम एक गोटी मारनी होगी। 1, 2, 3, 4 (चारों खुली) या 8 (एक भी नहीं) घर; 4 और 8 पर एक बारी और। सुनहरे निशान वाले घर सुरक्षित हैं। बीच में पहुँचने को ठीक गिनती चाहिए।</small></p></aside></main>
+<script>
+const span=(a,b)=>[...Array(Math.abs(b-a)+1).keys()].map(i=>a<b?a+i:a-i);
+const hz=(a,b,y)=>span(a,b).map(x=>[x,y]),vt=(a,b,x)=>span(a,b).map(y=>[x,y]);
+const path=[...hz(3,7,7),...vt(6,0,7),...hz(6,0,0),...vt(1,7,0),...hz(1,2,7),...hz(2,1,6),...vt(5,1,1),...hz(2,6,1),...vt(2,6,6),...hz(5,3,6),...hz(3,5,5),...vt(4,2,5),...hz(4,2,2),...vt(3,4,2),[3,4]],END=path.length-1,OUT=28;
+const NM=['मोर','हाथी','बाघ','बंदर'],PIC=['🦚','🐘','🐅','🐒'],COL=['#1769c2','#8a5bd1','#d9661f','#14794f'];
+const $=q=>document.querySelector(q),say=t=>$('#msg').textContent=t;
+let P,turn,val,over,cpu,timer;
+const cell=(seat,i)=>{let[x,y]=path[i];for(let r=0;r<seat;r++)[x,y]=[y,7-x];return y*8+x};
+const safe=[59,39,4,24,0,7,56,63,27,28,35,36];
+function target(p,i){let t=i+val;if(t>=OUT&&!p.hit)t%=OUT;return i<END&&t<=END?t:null}
+const movable=()=>val?P[turn].g.map((i,n)=>target(P[turn],i)==null?-1:n).filter(n=>n>=0):[];
+const bot=()=>cpu&&turn==1;
+function draw(){const m=movable(),cells=Array.from({length:64},(_,c)=>{const d=document.createElement('div');d.className='c'+([27,28,35,36].includes(c)?' mid':safe.includes(c)?' safe':c%8&&c%8<7&&c>7&&c<56?' in':'');return d});
+P.forEach((p,j)=>p.g.forEach((i,n)=>{const t=document.createElement('button');t.className='t';t.style.background=COL[p.seat];t.textContent=PIC[p.seat];t.setAttribute('aria-label',NM[p.seat]+' गोटी '+(n+1));if(j==turn&&m.includes(n)&&!bot()){t.classList.add('can');t.onclick=()=>move(n)}else t.disabled=true;cells[cell(p.seat,i)].append(t)}));
+$('#b').replaceChildren(...cells);$('#go').disabled=over||val>0||bot()}
+function next(again){val=0;if(!again)turn=(turn+1)%P.length;draw();if(!over&&bot())timer=setTimeout(toss,900)}
+function toss(){if(over||val)return;let k=0;for(let i=0;i<4;i++)k+=Math.random()<.5;val=k||8;$('#k').textContent='🐚'.repeat(k)+'⚫'.repeat(4-k);
+const p=P[turn],m=movable(),who=PIC[p.seat]+' '+NM[p.seat];say(who+': '+(val==4?'चौका! 🎉':val==8?'बारा!! 🥳':val+' घर।')+(m.length?' गोटी चुनें।':' कोई चाल नहीं। 😅'));draw();
+if(!m.length)timer=setTimeout(()=>next(false),1100);else if(bot()){const score=n=>{const i=p.g[n],t=target(p,i),c=cell(p.seat,t);return(!safe.includes(c)&&P.some(q=>q!=p&&q.g.some(x=>cell(q.seat,x)==c))?100:0)+(t==END?80:0)+(safe.includes(c)?30:0)+t-i};timer=setTimeout(()=>move(m.sort((a,b)=>score(b)-score(a))[0]),900)}
+else if(new Set(m.map(n=>p.g[n])).size==1)timer=setTimeout(()=>move(m[0]),600)}
+function move(n){clearTimeout(timer);const p=P[turn],t=target(p,p.g[n]);if(t==null||!val)return;p.g[n]=t;const c=cell(p.seat,t);let cut=false;
+if(!safe.includes(c))P.forEach(q=>{if(q!=p)q.g.forEach((i,k)=>{if(cell(q.seat,i)==c){q.g[k]=0;cut=true;say('धड़ाम! 💥 '+NM[q.seat]+' की गोटी घर वापस। '+NM[p.seat]+' को एक बारी और।')}})});
+if(cut)p.hit=true;
+if(p.g.every(i=>i==END)){over=true;say(PIC[p.seat]+' '+NM[p.seat]+' जीत गए! 🏆🌸 बाकी सब लड्डू खिलाएँ।')}
+next(cut||val==4||val==8)}
+function start(n){clearTimeout(timer);cpu=n=='c';const seats={c:[0,2],2:[0,2],3:[0,1,2],4:[0,1,2,3]}[n];P=seats.map(seat=>({seat,g:[0,0],hit:false}));turn=0;val=0;over=false;$('#k').textContent='';say(cpu?'आप मोर हैं। कौड़ी फेंकें!':'मोर से शुरू करें। कौड़ी फेंकें!');draw()}
+$('#go').onclick=toss;document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>start(b.dataset.n));start('c');
+</script><script src="../common.js"></script></body></html>

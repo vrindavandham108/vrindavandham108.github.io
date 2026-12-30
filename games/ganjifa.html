@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>दशावतार गंजीफा | धरोहर</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Yatra+One&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fdf0d5;font:17px/1.6 Hind,system-ui,sans-serif;text-align:center;padding:52px 10px 10px;background:radial-gradient(circle at 50% -10%,#7a1e63,#2b1055 40%,#12082a 80%) fixed}
+h1{font:400 clamp(34px,9vw,62px)/1.3 'Yatra One',Hind,serif;color:#ffc95c;margin:0;text-shadow:0 0 24px #ff9d2e99,0 4px 0 #8f1048}
+#b{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;margin:10px auto}
+.card{aspect-ratio:1;min-width:0;border-radius:50%;padding:0;cursor:pointer;container-type:inline-size;border:4px double #ffc95c;background:repeating-conic-gradient(#8f1048 0 15deg,#b8235f 0 30deg);box-shadow:0 5px 10px #0008;color:#3b0d35;font:600 15cqw/1.2 Hind,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .3s}
+.card span{font-size:40cqw}.open{background:radial-gradient(#fffaf0 55%,#ffd978);transform:rotate(360deg)}.done{box-shadow:0 0 18px #7dffbd;border-color:#2fbf7f}
+@media(min-width:800px){#b{grid-template-columns:repeat(5,1fr);max-width:min(640px,calc((100dvh - 280px)*1.25))}}
+.o{font:600 16px Hind,sans-serif;margin:4px;padding:8px 16px;border-radius:30px;border:2px solid #ffc95c;background:#2a1650;color:#fdf0d5;cursor:pointer}
+#msg{max-width:540px;margin:8px auto;padding:10px;border:2px solid #ffc95c;border-radius:18px;background:#251248}
+details{position:fixed;top:8px;right:8px;z-index:5;padding:6px 10px;max-width:min(320px,92vw);text-align:left;border:2px solid #ffc95c;border-radius:14px;background:#251248}
+summary{list-style:none;cursor:pointer;font-size:22px;text-align:right}summary::-webkit-details-marker{display:none}
+.card{border:0;box-shadow:0 0 0 3px #ffc95c,0 0 0 6px #5a1038,0 0 0 7px #ffc95c,0 8px 14px #0009;background:radial-gradient(circle,#ffd978 0 9%,#5a1038 10% 17%,#ffc95c 18% 20%,#0000 21%),radial-gradient(circle,#0000 0 58%,#ffc95c 59% 61%,#0000 62%),repeating-conic-gradient(#8f1048 0 11.25deg,#1f5f6b 0 22.5deg);font-size:10cqw;transition:transform .2s}
+.card:hover{transform:translateY(-3px) scale(1.04)}#b{gap:14px;padding:8px}
+.card.open{background:radial-gradient(circle,#fffaf0 0 56%,#ffc95c 57% 60%,var(--col) 61%);animation:flip .45s;color:#3b0d35}
+.card svg{width:56cqw;height:56cqw;fill:var(--col);stroke:#3b0d35;stroke-width:1;stroke-linejoin:round}
+.card small{font:600 10cqw/1.3 Hind,sans-serif}.done{box-shadow:0 0 0 3px #7dffbd,0 0 20px 6px #7dffbd99}
+@keyframes flip{from{transform:rotateY(90deg) scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.card.open{animation:none}}
+</style></head><body>
+<details><summary aria-label="जानकारी">ℹ️</summary><p><b>कैसे खेलें:</b> दो गोल पत्ते पलटें। एक जैसा अवतार निकला तो जोड़ी आपकी और एक बारी और। सबसे ज़्यादा जोड़ी वाला जीतता है।</p><p><b>गंजीफा:</b> हाथ से रंगे गोल पत्तों का पुराना खेल। महाराष्ट्र का सावंतवाड़ी इसकी कला के लिए जाना जाता है। यह पारंपरिक नियम नहीं, याद-शक्ति वाला नया रूप है। दशावतार की सूची परंपरा के अनुसार थोड़ी बदलती है।</p></details>
+<h1>दशावतार गंजीफा</h1>
+<button class="o" data-n="1">एक खिलाड़ी</button><button class="o" data-n="2">दो खिलाड़ी</button>
+<div id="b"></div><div id="msg" aria-live="polite"></div>
+<script>
+const A=[
+['मत्स्य','#1769c2','<path d="M4 20q10-14 24-4l9-7-3 11 3 11-9-7q-14 10-24-4z"/><circle cx="11" cy="18" r="2" fill="#fff"/><path d="M19 13q5 7 0 14" fill="none"/>'],
+['कूर्म','#14794f','<path d="M7 27q0-18 14-18t14 18z"/><circle cx="36" cy="23" r="4"/><path d="M10 27h6l-2 7h-5zM26 27h6l1 7h-5zM15 27l3-9h6l3 9M18 18l-6-3M24 18l6-3" />'],
+['वराह','#7a4a2a','<path d="M9 8l8 5h6l8-5-2 12-3 12q-6 6-12 0l-3-12z"/><ellipse cx="20" cy="29" rx="7" ry="5" fill="#f4c7a0"/><path d="M13 29q-8 1-7-9 3 6 9 4zM27 29q8 1 7-9-3 6-9 4z" fill="#fff"/><path d="M17 29v1M23 29v1M15 18h2M23 18h2" fill="none" stroke-width="2"/>'],
+['नरसिंह','#d9661f','<path d="M20 2l5 5 7-1 1 7 5 5-4 6 2 7-8 2-3 6-5-3-5 3-3-6-8-2 2-7-4-6 5-5 1-7 7 1z"/><circle cx="20" cy="20" r="10" fill="#ffd978"/><path d="M15 17h3M22 17h3M17 23h6l-3 3zM20 26q-3 4-5 1M20 26q3 4 5 1" />'],
+['वामन','#8a5bd1','<path d="M4 20Q20-4 36 20q-4-4-8 0-4-4-8 0-4-4-8 0-4-4-8 0z"/><path d="M20 19v15q0 5-6 3" fill="none" stroke-width="3"/>'],
+['परशुराम','#a32438','<path d="M19 5h4v32h-4z" fill="#a9713c"/><path d="M19 8Q6 4 5 19q7-7 14-2zM23 9q9 0 9 8-4-4-9-2z"/>'],
+['राम','#0f7d8c','<path d="M12 3q24 17 0 34 14-17 0-34z"/><path d="M12 3v34M4 20h30" fill="none"/><path d="M38 20l-8-4v8zM4 20l-3-4h5l3 4-3 4H1z"/>'],
+['कृष्ण','#25409c','<path d="M21 3q14 6 10 17-3 8-11 7-9-2-9-11 2-10 10-13z" fill="#14794f"/><circle cx="21" cy="15" r="6"/><circle cx="21" cy="16" r="3" fill="#ffc95c"/><path d="M20 27l-3 6" fill="none"/><path d="M3 31l33 3-1 5-33-3z" fill="#d99a12"/>'],
+['बुद्ध','#c2387a','<path d="M20 6q9 11 0 24-9-13 0-24z"/><path d="M8 13q12 4 12 17Q7 29 8 13zM32 13q-12 4-12 17 13-1 12-17zM2 24q10-2 18 7-12 5-18-7zM38 24q-10-2-18 7 12 5 18-7z"/>'],
+['कल्कि','#55606e','<path d="M13 37q0-11 7-16l-10 5-5-5 11-14 1-6 6 5q16 4 11 31z"/><circle cx="19" cy="14" r="1.7" fill="#fff"/><path d="M27 10q9 8 8 22" fill="none" stroke="#ffc95c" stroke-width="3"/>']];
+const $=q=>document.querySelector(q),say=t=>$('#msg').textContent=t;
+let n,turn,score,tries,open,found,timer;
+function start(p){clearTimeout(timer);n=p;turn=0;score=[0,0];tries=0;open=[];found=0;
+const deck=[...Array(20)].map((_,i)=>[Math.random(),i%10]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+$('#b').replaceChildren(...deck.map((k,i)=>{const c=document.createElement('button');c.className='card';c.setAttribute('aria-label','बंद पत्ता '+(i+1));c.onclick=()=>flip(c,k);return c}));say('कोई भी दो पत्ते पलटें।')}
+function hide(c){c.classList.remove('open');c.innerHTML=''}
+function flip(c,k){if(open.length>1||c.classList.contains('open'))return;c.classList.add('open');c.style.setProperty('--col',A[k][1]);c.innerHTML=`<svg viewBox="0 0 40 40" aria-hidden="true">${A[k][2]}</svg><small>${A[k][0]}</small>`;c.setAttribute('aria-label',A[k][0]);open.push([c,k]);if(open.length<2)return;tries++;
+const[[a,x],[d,y]]=open;
+if(x==y){a.classList.add('done');d.classList.add('done');score[turn]++;found++;open=[];
+if(found==10)say(n==1?`सब जोड़ियाँ मिल गईं! 🏆 कोशिशें: ${tries}`:score[0]==score[1]?'बराबरी! 🤝':`खिलाड़ी ${score[0]>score[1]?1:2} की जीत! 🏆🌸`);
+else say(A[x][0]+' की जोड़ी! 🎉'+(n==2?` खिलाड़ी ${turn+1} फिर खेलें। (${score.join(' - ')})`:''))}
+else timer=setTimeout(()=>{hide(a);hide(d);open=[];if(n==2){turn=1-turn;say(`खिलाड़ी ${turn+1} की बारी। (${score.join(' - ')})`)}else say('फिर कोशिश करें।')},1000)}
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>start(+b.dataset.n));start(1);
+</script><script src="../common.js"></script></body></html>

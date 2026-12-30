@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>पल्लांकुழி | धरोहर</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Yatra+One&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fdf0d5;font:17px/1.6 Hind,system-ui,sans-serif;text-align:center;padding:12px;background:radial-gradient(circle at 50% -10%,#7a1e63,#2b1055 40%,#12082a 80%) fixed}
+h1{font:400 clamp(38px,9vw,66px)/1.3 'Yatra One',Hind,serif;color:#ffc95c;margin:0;text-shadow:0 0 24px #ff9d2e99,0 4px 0 #8f1048}
+h1::before,h1::after{content:"🪔";font-size:.55em;margin:0 12px}
+#b{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;max-width:860px;margin:14px auto;padding:18px;border:6px ridge #ffc95c;border-radius:80px;background:repeating-linear-gradient(95deg,#7b431d 0 14px,#8a4d22 14px 27px,#6f3a18 27px 40px);box-shadow:0 0 50px #ffb22455,0 18px 40px #000a}
+.p{grid-column:var(--c);grid-row:var(--r);aspect-ratio:1;min-width:0;border-radius:50%;border:3px solid #c98a3c;background:radial-gradient(circle at 50% 35%,#2a1408,#5a2e12);box-shadow:inset 0 8px 14px #000c;color:#fff3d0;font:600 18px/1.1 Hind,sans-serif;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.p span{font-size:9px;line-height:9px;width:5em;color:#ffd98a;word-break:break-all}
+.p.can{cursor:pointer;border-color:#7dffbd;box-shadow:inset 0 8px 14px #000c,0 0 14px #7dffbd}
+.p.hit{background:#d99a12;transform:scale(1.08)}
+.o{font:600 16px Hind,sans-serif;margin:4px;padding:8px 16px;border-radius:30px;border:2px solid #ffc95c;background:#2a1650;color:#fdf0d5;cursor:pointer}
+#msg{max-width:540px;margin:10px auto;padding:12px;border:2px solid #ffc95c;border-radius:18px;background:#251248}
+#s{font:400 22px 'Yatra One',Hind,serif;color:#ffc95c;margin:6px}
+@media(max-width:640px){#b{grid-template-columns:repeat(2,1fr);max-width:250px;border-radius:60px}.p{grid-column:var(--mc);grid-row:var(--mr)}}
+</style></head><body>
+<h1>पल्लांकुழி</h1>
+<button class="o" id="c">कंप्यूटर के साथ</button><button class="o" id="t">दो खिलाड़ी</button>
+<p id="s"></p><div id="b"></div><div id="msg" aria-live="polite"></div>
+<p><small>अपनी तरफ़ का एक गड्ढा चुनें। बीज एक-एक करके बँटते हैं। आख़िरी बीज के बाद वाले गड्ढे में बीज हों तो उन्हें उठाकर आगे बाँटें। वह ख़ाली हो तो उसके अगले गड्ढे के बीज आपके, और बारी ख़त्म। किसी गड्ढे में 4 बीज हो जाएँ (पसु) तो उस तरफ़ वाले को मिलते हैं। यह खेल का सरल, एक दौर वाला रूप है। अलग इलाक़ों में नियम बदलते हैं।</small></p>
+<script>
+const $=q=>document.querySelector(q),say=t=>$('#msg').textContent=t,wait=()=>new Promise(r=>setTimeout(r,170));
+let b,score,turn,cpu,busy,over,game=0;
+const side=i=>i<7?0:1,name=p=>p?(cpu?'कंप्यूटर':'ऊपर/बायाँ'):(cpu?'आप':'नीचे/दायाँ');
+const legal=(x,p)=>[...Array(14).keys()].filter(i=>side(i)==p&&x[i]);
+function*sow(x,sc,i,p){let h=x[i],guard=0;x[i]=0;yield i;
+while(h&&guard++<400){i=(i+1)%14;x[i]++;h--;if(x[i]==4){sc[side(i)]+=4;x[i]=0}yield i;
+if(!h){const n=(i+1)%14;if(x[n]){h=x[n];x[n]=0;i=n;yield n}else{const k=(n+1)%14;sc[p]+=x[k];x[k]=0;yield k}}}
+sc[p]+=h}
+function draw(hit){$('#b').replaceChildren(...b.map((n,i)=>{const d=document.createElement('button'),ok=!busy&&!over&&side(i)==turn&&n&&!(cpu&&turn);d.className='p'+(ok?' can':'')+(i==hit?' hit':'');
+d.style.cssText=`--c:${i<7?i+1:14-i};--r:${i<7?2:1};--mc:${i<7?2:1};--mr:${i<7?7-i:i-6}`;d.disabled=!ok;d.setAttribute('aria-label',n+' बीज');d.innerHTML=`${n}<span>${'●'.repeat(Math.min(n,15))}</span>`;d.onclick=()=>play(i);return d}));
+$('#s').textContent=`${name(0)}: ${score[0]}  |  ${name(1)}: ${score[1]}`}
+async function play(i){const g=game,p=turn;busy=true;
+for(const at of sow(b,score,i,p)){draw(at);await wait();if(g!=game)return}
+turn=1-p;busy=false;
+if(!legal(b,turn).length){over=true;b.forEach((n,j)=>score[side(j)]+=n);b.fill(0);say(score[0]==score[1]?'बराबरी! दोनों मिलकर पायसम खाएँ। 🍮':name(score[0]>score[1]?0:1)+' की जीत! 🏆🌸')}
+else say(name(turn)+' की बारी।');
+draw();if(!over&&cpu&&turn)bot()}
+async function bot(){const g=game;await wait();await wait();await wait();if(g!=game)return;
+const gain=i=>{const x=[...b],s=[...score];for(const _ of sow(x,s,i,1));return s[1]-score[1]-(s[0]-score[0])+Math.random()};
+play(legal(b,1).map(i=>[gain(i),i]).sort((a,c)=>c[0]-a[0])[0][1])}
+function start(c){game++;cpu=c;b=Array(14).fill(5);score=[0,0];turn=0;busy=over=false;say('चमकते गड्ढों में से एक चुनें।');draw()}
+$('#c').onclick=()=>start(true);$('#t').onclick=()=>start(false);start(true);
+</script><script src="../common.js"></script></body></html>

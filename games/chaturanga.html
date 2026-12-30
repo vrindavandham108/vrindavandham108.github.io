@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>चतुरंग | धरोहर</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Yatra+One&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fdf0d5;font:17px/1.6 Hind,system-ui,sans-serif;text-align:center;padding:10px;background:radial-gradient(circle at 50% -10%,#7a1e63,#2b1055 40%,#12082a 80%) fixed}
+h1{font:400 clamp(40px,10vw,66px)/1.3 'Yatra One',Hind,serif;color:#ffc95c;margin:0;text-shadow:0 0 24px #ff9d2e99,0 4px 0 #8f1048}
+h1::before,h1::after{content:"🪔";font-size:.55em;margin:0 12px}
+#b{display:grid;grid-template-columns:repeat(8,1fr);width:clamp(300px,calc(100dvh - 300px),560px);max-width:100%;margin:10px auto;border:8px ridge #ffc95c;border-radius:12px;box-shadow:0 0 50px #ffb22466}
+.c{aspect-ratio:1;min-width:0;border:0;padding:0;background:#ffe2a6;cursor:pointer;container-type:inline-size;display:grid;place-items:center}
+.d{background:#c96a4a}.sel{background:#6fd6ff}.can{box-shadow:inset 0 0 0 4px #14794f}
+.c i{width:88%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:600 27cqw/1 Hind,sans-serif;border:2px solid #ffc95c;box-shadow:0 3px 5px #0007}
+.w{background:#fffaf0;color:#8f1048}.k{background:#2b1055;color:#ffd978}
+.o{font:600 16px Hind,sans-serif;margin:4px;padding:8px 16px;border-radius:30px;border:2px solid #ffc95c;background:#2a1650;color:#fdf0d5;cursor:pointer}
+#msg,details{max-width:540px;margin:8px auto;padding:10px;border:2px solid #ffc95c;border-radius:18px;background:#251248}
+.pc{width:92%;height:92%;stroke-width:1.3;stroke-linejoin:round;filter:drop-shadow(0 2px 2px #0007);pointer-events:none}
+.pc.w{background:none;fill:#fffaf0;stroke:#5a1038}.pc.k{background:none;fill:#2b1055;stroke:#ffd978}
+details{position:fixed;top:8px;right:8px;z-index:5;margin:0;padding:6px 10px;max-width:min(320px,92vw);max-height:92vh;overflow:auto;text-align:left;border-radius:14px}
+summary{list-style:none;cursor:pointer;font-size:22px;text-align:right}summary::-webkit-details-marker{display:none}
+details .pc{width:34px;height:34px;vertical-align:middle;margin-right:8px}details div{margin:6px 0}
+</style></head><body>
+<h1>चतुरंग</h1>
+<button class="o" id="c">कंप्यूटर के साथ</button><button class="o" id="t">दो खिलाड़ी</button>
+<div id="b"></div><div id="msg" aria-live="polite"></div>
+<details><summary aria-label="कैसे खेलें">ℹ️</summary><div id="info"></div></details>
+<script>
+const $=q=>document.querySelector(q),say=t=>$('#msg').textContent=t;
+const NM={R:'राजा',M:'मंत्री',G:'गज',A:'अश्व',T:'रथ',S:'सैनिक'},VAL={R:0,M:2,G:1.5,A:3,T:5,S:1};
+const BASE='<path d="M9 36h22l-2-5H11z"/>';
+const ART={
+R:'<path d="M5 17Q20-2 35 17q-4-3-7.500 0-4-3-7.500 0-4-3-7.500 0-4-3-7.500 0z"/><circle cx="20" cy="5" r="2.500"/><path d="M18.500 17h3v10h-3zM13 31l2-5h10l2 5z"/>',
+M:'<path d="M20 3q6 4 0 10-6-6 0-10z"/><path d="M10 21q0-9 10-9t10 9z"/><path d="M11 21h18v4H11zM14 25h12l3 6H11z"/>',
+G:'<path d="M12 12q8-10 16 0 8-2 6 10-2 6-8 3v4q0 4 4 3v3q-8 2-8-6v-4h-4l-3 6-6-1 3-7q-8 1-6-9 2-5 6-2z"/><circle cx="16" cy="17" r="1.300"/><circle cx="25" cy="17" r="1.300"/>',
+A:'<path d="M13 31q0-9 7-13l-9 4-4-4 9-11 1-5 5 4q13 3 9 25z"/><circle cx="18" cy="11" r="1.300"/>',
+T:'<path d="M8 8h24l-4 7H12zM13 15h14v6H13z"/><circle cx="20" cy="24" r="8"/><path d="M20 16v16M12 24h16M14.500 18.500l11 11M25.500 18.500l-11 11"/>',
+S:'<path d="M29 4l3 6h-2v21h-2V10h-2z"/><circle cx="17" cy="11" r="5"/><path d="M8 19h18q0 9-9 13-9-4-9-13z"/>'};
+const icon=(k,c)=>`<svg class="pc ${c}" viewBox="0 0 40 40" aria-hidden="true">${ART[k]}${BASE}</svg>`;
+const DG=[[1,1],[1,-1],[-1,1],[-1,-1]],ST=[[1,0],[-1,0],[0,1],[0,-1]],KN=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
+const STEP={R:[...DG,...ST],M:DG,G:DG.map(([x,y])=>[2*x,2*y]),A:KN};
+let b,turn,sel,cpu,over,quiet,timer;
+function raw(s,c){const out=[];s.forEach((p,f)=>{if(!p||p[0]!=c)return;const x=f%8,y=f>>3,k=p[1];
+const add=(dx,dy,mode)=>{const X=x+dx,Y=y+dy;if(X<0||X>7||Y<0||Y>7)return;const t=Y*8+X,q=s[t];if(q&&q[0]==c||mode=='move'&&q||mode=='hit'&&!q)return;out.push([f,t]);return!q};
+if(k=='S'){const d=c=='w'?-1:1;add(0,d,'move');add(1,d,'hit');add(-1,d,'hit')}
+else if(k=='T')for(const[dx,dy]of ST){let n=1;while(add(dx*n,dy*n))n++}
+else STEP[k].forEach(([dx,dy])=>add(dx,dy))});return out}
+function apply(s,[f,t]){const n=[...s];n[t]=n[f];n[f]='';if(n[t][1]=='S'&&(t<8||t>55))n[t]=n[t][0]+'M';return n}
+const foe=c=>c=='w'?'k':'w';
+const check=(s,c)=>{const r=s.indexOf(c+'R');return raw(s,foe(c)).some(m=>m[1]==r)};
+const legal=(s,c)=>raw(s,c).filter(m=>!check(apply(s,m),c));
+function search(s,c,d,a,z){if(!d)return s.reduce((v,p)=>p?v+(p[0]==c?1:-1)*VAL[p[1]]:v,0);
+const m=legal(s,c);if(!m.length)return-1000-d;
+for(const x of m){a=Math.max(a,-search(apply(s,x),foe(c),d-1,-z,-a));if(a>=z)break}return a}
+function draw(){const can=sel==null?[]:legal(b,turn).filter(m=>m[0]==sel).map(m=>m[1]);
+$('#b').replaceChildren(...b.map((p,i)=>{const e=document.createElement('button');e.className='c'+((i%8+(i>>3))%2?' d':'')+(i==sel?' sel':'')+(can.includes(i)?' can':'');e.setAttribute('aria-label',p?(p[0]=='w'?'सफ़ेद ':'नीला ')+NM[p[1]]:'ख़ाली');if(p)e.innerHTML=icon(p[1],p[0]);
+e.onclick=()=>{if(over||cpu&&turn=='k')return;if(can.includes(i))play([sel,i]);else{sel=p&&p[0]==turn?i:null;draw()}};return e}))}
+const who=c=>cpu?(c=='w'?'आप':'कंप्यूटर'):(c=='w'?'सफ़ेद':'नीला');
+function play(m){quiet=b[m[1]]?0:quiet+1;b=apply(b,m);sel=null;turn=foe(turn);
+if(!legal(b,turn).length){over=true;say(who(foe(turn))+' की जीत! 🏆🌸')}
+else if(quiet>=100){over=true;say('बराबरी! 🤝')}
+else say(who(turn)+' की बारी।'+(check(b,turn)?' ⚠️ राजा ख़तरे में!':''));
+draw();if(!over&&cpu&&turn=='k')timer=setTimeout(()=>{let best,v=-1e9;for(const x of legal(b,'k')){const s=-search(apply(b,x),'w',2,-1e9,1e9)+Math.random()*.1;if(s>v){v=s;best=x}}play(best)},400)}
+const HOW={R:'हर दिशा में 1 घर',M:'तिरछा 1 घर',G:'तिरछा ठीक 2 घर, ऊपर से कूदकर भी',A:'ढाई घर',T:'सीधा, जहाँ तक रास्ता खुला हो',S:'1 घर आगे, तिरछा मारता है; आख़िर में मंत्री बनता है'};
+$('#info').innerHTML='<b>कैसे खेलें</b><div>गोटी दबाएँ, फिर हरे घर पर चलें।</div>'+Object.keys(HOW).map(k=>`<div>${icon(k,'w')}<b>${NM[k]}:</b> ${HOW[k]}</div>`).join('')+'<div><b>जीत:</b> सामने वाले के पास कोई चाल न बचे।</div>';
+function start(c){clearTimeout(timer);cpu=c;const row=[...'TAGRMGAT'];b=Array(64).fill('');row.forEach((k,i)=>{b[i]='k'+k;b[8+i]='kS';b[48+i]='wS';b[56+i]='w'+k});turn='w';sel=null;over=false;quiet=0;say('सफ़ेद से शुरू करें।');draw()}
+$('#c').onclick=()=>start(true);$('#t').onclick=()=>start(false);start(true);
+</script><script src="../common.js"></script></body></html>

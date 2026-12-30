@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ज्ञान यात्रा | धरोहर</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0c0a16;color:#fff;font:17px/1.5 system-ui,sans-serif}
+#m{position:fixed;inset:0}
+.g{position:fixed;background:#0d0b1acc;backdrop-filter:blur(12px);border:1px solid #ffffff30;border-radius:18px;padding:12px 14px;z-index:2}
+#top{top:8px;left:8px}#box{bottom:30px;left:50%;transform:translateX(-50%);width:min(94vw,480px);max-height:55dvh;overflow:auto;text-align:center}
+details{top:8px;right:8px}#exit,#end{z-index:6}details{z-index:7}#let .paper{max-height:calc(100dvh - 140px);margin-top:100px}details label{display:block;margin:6px 0}
+button{display:block;width:100%;margin:7px 0;padding:10px;font:inherit;border-radius:12px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;cursor:pointer}button:disabled{opacity:.35}
+.pin{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #e8590c;box-shadow:0 0 12px #000}
+.me{font-size:34px;filter:drop-shadow(0 4px 4px #000)}
+.me{width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 16px 8px #ffb703;filter:none}.me::after{content:"";position:absolute;inset:-6px;border:3px solid #ffb703;border-radius:50%;animation:r 1.4s ease-out infinite}@keyframes r{to{transform:scale(3.5);opacity:0}}
+select{width:100%;padding:8px;margin:5px 0;border-radius:10px;font:inherit;background:#1c1836;color:#fff}
+#let{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#000a;padding:14px}#let[hidden]{display:none}
+.paper{width:min(94vw,460px);max-height:90dvh;overflow:auto;padding:24px 20px;text-align:center;color:#3b2410;border-radius:6px;background:radial-gradient(#fbf0d0 60%,#d9b877);box-shadow:0 20px 60px #000,inset 0 0 40px #8a5a2455;animation:unfold .8s ease-out;transform-origin:top}@keyframes unfold{from{transform:perspective(800px) rotateX(-90deg) scaleY(.1)}}
+.paper button{color:#3b2410;border-color:#8a5a24;background:#fff6;animation:in .5s backwards}@keyframes in{from{opacity:0;transform:translateX(-30px)}}
+.fx{position:fixed;top:-30px;z-index:9;font-size:24px;animation:fall 3s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110dvh) rotate(600deg)}}
+@media(prefers-reduced-motion:reduce){.paper,.paper button,.me::after,.fx{animation:none}}
+</style></head><body>
+<div id="m"></div><div id="let" hidden></div><button class="g" id="exit" style="top:64px;right:8px;width:auto">⏻ बाहर निकलें</button><div class="g" id="top"></div><button class="g" id="end" hidden style="top:64px;left:8px;width:auto">✖ यात्रा समाप्त</button>
+<details class="g"><summary>⚙️ सेटिंग</summary>
+<label><input type="checkbox" id="sfx" checked> ध्वनि प्रभाव</label><label><input type="checkbox" id="music"> तानपूरा</label>
+<label>आवाज़ <input type="range" id="vol" min="0" max="1" step=".1" value=".6"></label>
+<label><input type="checkbox" id="orbit" checked> घूमता कैमरा</label><label><input type="checkbox" id="clock"> 30 सेकंड टाइमर</label>
+<label>पहाड़ों की ऊँचाई <input type="range" id="hill" min="1" max="3" step=".25" value="1.5"></label></details>
+<div class="g" id="box" aria-live="polite">नक्शा लोड हो रहा है… (internet ज़रूरी है)</div>
+<script>
+// जगह | अक्षांश | देशांतर | सवाल~सही~ग़लत~ग़लत
+const Y=`कुरुक्षेत्र|29.962|76.828|महाभारत का युद्ध कितने दिन चला?~18~14~21|गीता में कितने अध्याय हैं?~18~12~24|अर्जुन के धनुष का नाम क्या था?~गांडीव~पिनाक~शारंग|परंपरा के अनुसार महाभारत के रचयिता कौन हैं?~वेदव्यास~वाल्मीकि~कालिदास
+काशी|25.3109|83.0107|बुद्ध ने काशी के पास पहला उपदेश कहाँ दिया?~सारनाथ~बोधगया~कुशीनगर|काशी हिंदू विश्वविद्यालय के संस्थापक कौन थे?~मदन मोहन मालवीय~स्वामी विवेकानंद~दयानंद सरस्वती|काशी के बिस्मिल्लाह ख़ाँ कौन-सा वाद्य बजाते थे?~शहनाई~सितार~तबला|काशी किस नदी के किनारे है?~गंगा~यमुना~सरयू
+नालंदा|25.1367|85.4434|नालंदा आने वाले प्रसिद्ध चीनी यात्री कौन थे?~ह्वेनसांग~मार्को पोलो~मेगस्थनीज़|नालंदा महाविहार की स्थापना किस काल में हुई?~गुप्त~मौर्य~चोल|नालंदा किस राज्य में है?~बिहार~झारखंड~उत्तर प्रदेश|नालंदा किस वर्ष यूनेस्को विश्व धरोहर बना?~2016~1983~2004
+कोणार्क|19.8876|86.0945|कोणार्क मंदिर किस राजा ने बनवाया?~नरसिंहदेव प्रथम~राजराज प्रथम~खारवेल|कोणार्क के रथ में कितने पहिए हैं?~24~12~16|सूर्य के रथ को कितने घोड़े खींचते हैं?~7~5~9|कोणार्क किस राज्य में है?~ओडिशा~आंध्र प्रदेश~पश्चिम बंगाल
+तंजावुर|10.7828|79.1318|बृहदीश्वर मंदिर किस देवता का है?~शिव~विष्णु~कार्तिकेय|बृहदीश्वर मंदिर किसने बनवाया?~राजराज चोल प्रथम~कृष्णदेवराय~नरसिंहवर्मन|तंजावुर किस नदी के डेल्टा में है?~कावेरी~कृष्णा~गोदावरी|तमिलनाडु का प्रसिद्ध शास्त्रीय नृत्य कौन-सा है?~भरतनाट्यम~कथक~ओडिसी
+हम्पी|15.3350|76.4600|हम्पी किस नदी के किनारे है?~तुंगभद्रा~कावेरी~नर्मदा|हम्पी का पत्थर का रथ किस मंदिर परिसर में है?~विट्ठल~विरूपाक्ष~हज़ारा राम|हम्पी किस साम्राज्य की राजधानी थी?~विजयनगर~चालुक्य~होयसल|विजयनगर के किस राजा ने ‘आमुक्तमाल्यदा’ लिखी?~कृष्णदेवराय~हरिहर~बुक्का
+रायगढ़|18.2335|73.4406|छत्रपति शिवाजी महाराज का जन्म किस किले में हुआ?~शिवनेरी~रायगढ़~सिंहगढ़|शिवाजी महाराज का राज्याभिषेक कब हुआ?~1674~1659~1680|रायगढ़ किस पर्वतमाला में है?~सह्याद्रि~विंध्य~सतपुड़ा|शिवाजी महाराज की माता का नाम क्या था?~जीजाबाई~ताराबाई~अहिल्याबाई
+एलोरा|20.0258|75.1780|एलोरा का कैलास मंदिर किस वंश के समय बना?~राष्ट्रकूट~सातवाहन~पल्लव|एलोरा में किन परंपराओं की गुफाएँ हैं?~हिंदू, बौद्ध, जैन~केवल बौद्ध~केवल जैन|कैलास मंदिर कैसे बना?~एक चट्टान काटकर~ईंटें जोड़कर~पत्थर ढोकर जोड़कर|एलोरा किस ज़िले में है?~छत्रपति संभाजीनगर~पुणे~नासिक
+साँची|23.4793|77.7397|साँची का महान स्तूप किसने शुरू कराया?~अशोक~कनिष्क~हर्ष|स्तूप के सजे हुए द्वार क्या कहलाते हैं?~तोरण~गोपुरम~मंडप|साँची किस धर्म की धरोहर है?~बौद्ध~जैन~सिख|साँची किस राज्य में है?~मध्य प्रदेश~राजस्थान~गुजरात
+मदुरै|9.9195|78.1193|मदुरै का प्रसिद्ध मंदिर किस देवी का है?~मीनाक्षी~कामाक्षी~विशालाक्षी|मदुरै किस नदी के किनारे है?~वैगई~कावेरी~पेरियार|दक्षिण के मंदिरों के ऊँचे प्रवेश-द्वार क्या कहलाते हैं?~गोपुरम~तोरण~शिखर
+रामेश्वरम|9.2881|79.3174|रामेश्वरम का मंदिर किस देवता का ज्योतिर्लिंग है?~शिव~विष्णु~ब्रह्मा|रामेश्वरम किस राज्य में है?~तमिलनाडु~केरल~कर्नाटक|परंपरा में कुल कितने ज्योतिर्लिंग माने जाते हैं?~12~9~51
+महाबलीपुरम|12.6169|80.1993|महाबलीपुरम के स्मारक किस वंश ने बनवाए?~पल्लव~चेर~काकतीय|यहाँ का तट मंदिर किस समुद्र के किनारे है?~बंगाल की खाड़ी~अरब सागर~लाल सागर|यहाँ के प्रसिद्ध रथ किनके नाम से जाने जाते हैं?~पांडव~कौरव~सप्तऋषि
+तिरुपति|13.6833|79.3474|तिरुमला में किस देवता की पूजा होती है?~वेंकटेश्वर~अय्यप्पा~मुरुगन|तिरुपति किस राज्य में है?~आंध्र प्रदेश~तेलंगाना~तमिलनाडु|वेंकटेश्वर किस देवता का रूप माने जाते हैं?~विष्णु~शिव~इंद्र
+पुरी|19.8048|85.8179|पुरी का प्रसिद्ध उत्सव कौन-सा है?~रथ यात्रा~पूरम~हॉर्नबिल|जगन्नाथ के साथ किनकी पूजा होती है?~बलभद्र और सुभद्रा~राम और सीता~लक्ष्मण और हनुमान|पुरी किस राज्य में है?~ओडिशा~बिहार~असम
+बोधगया|24.6960|84.9869|बोधगया में किसे ज्ञान प्राप्त हुआ?~गौतम बुद्ध~महावीर~गुरु नानक|बोधि वृक्ष किस प्रजाति का है?~पीपल~बरगद~नीम|बोधगया का प्रसिद्ध मंदिर कौन-सा है?~महाबोधि~लिंगराज~दिलवाड़ा
+खजुराहो|24.8318|79.9199|खजुराहो के मंदिर किस वंश ने बनवाए?~चंदेल~चोल~पाल|खजुराहो किस राज्य में है?~मध्य प्रदेश~राजस्थान~गुजरात|खजुराहो के मंदिर किस बात के लिए प्रसिद्ध हैं?~बारीक मूर्तिकला~लकड़ी का काम~सोने की छत
+उज्जैन|23.1828|75.7682|उज्जैन का प्रसिद्ध ज्योतिर्लिंग कौन-सा है?~महाकालेश्वर~ओंकारेश्वर~भीमाशंकर|उज्जैन किस नदी के किनारे है?~क्षिप्रा~नर्मदा~चंबल|उज्जैन से किस प्रसिद्ध राजा का नाम जुड़ा है?~विक्रमादित्य~खारवेल~पुलकेशिन
+द्वारका|22.2376|68.9674|द्वारका किनकी नगरी मानी जाती है?~श्रीकृष्ण~श्रीराम~परशुराम|द्वारका किस राज्य में है?~गुजरात~महाराष्ट्र~गोवा|द्वारकाधीश मंदिर के पास कौन-सी नदी है?~गोमती~सरयू~ताप्ती
+सोमनाथ|20.8880|70.4013|बारह ज्योतिर्लिंगों में पहला किसे माना जाता है?~सोमनाथ~केदारनाथ~बैद्यनाथ|सोमनाथ किस समुद्र के तट पर है?~अरब सागर~बंगाल की खाड़ी~कैस्पियन सागर|‘सोम’ का अर्थ क्या है?~चंद्रमा~सूर्य~पर्वत
+पाटन|23.8589|72.1018|रानी की वाव किस तरह की रचना है?~बावड़ी~किला~स्तूप|रानी की वाव किस रानी से जुड़ी है?~उदयमति~दुर्गावती~रुद्रमा|रानी की वाव किस नोट पर छपी है?~₹100~₹10~₹500
+चित्तौड़गढ़|24.8870|74.6450|विजय स्तंभ किसने बनवाया?~महाराणा कुंभा~महाराणा प्रताप~बप्पा रावल|चित्तौड़ से कौन-सी कृष्ण भक्त जुड़ी हैं?~मीराबाई~अंडाल~अक्का महादेवी|चित्तौड़गढ़ किस राज्य में है?~राजस्थान~हरियाणा~गुजरात
+अमृतसर|31.6200|74.8765|स्वर्ण मंदिर का दूसरा नाम क्या है?~हरमंदिर साहिब~हेमकुंड साहिब~पटना साहिब|अमृतसर नगर किस गुरु ने बसाया?~गुरु रामदास~गुरु नानक~गुरु तेग बहादुर|गुरुद्वारे की सामूहिक रसोई क्या कहलाती है?~लंगर~भंडार~अन्नक्षेत्र
+केदारनाथ|30.7352|79.0669|केदारनाथ के पास कौन-सी नदी बहती है?~मंदाकिनी~यमुना~कोसी|केदारनाथ किस राज्य में है?~उत्तराखंड~हिमाचल प्रदेश~सिक्किम|केदारनाथ किस पर्वतमाला में है?~हिमालय~अरावली~नीलगिरि
+गुवाहाटी|26.1664|91.7055|कामाख्या मंदिर किस पहाड़ी पर है?~नीलाचल~शत्रुंजय~अर्बुद|गुवाहाटी किस नदी के किनारे है?~ब्रह्मपुत्र~तीस्ता~महानदी|गुवाहाटी किस राज्य में है?~असम~मेघालय~त्रिपुरा`.split('\n').map(l=>{const[n,a,b,...q]=l.split('|');return{n,p:[+b,+a],q:q.map(x=>x.split('~'))}});
+const $=q=>document.querySelector(q),el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+let timer,map,me,at,lives,score,hint,trip,ac,drone,spin=false,tick,anim,used=[],diary=[],best=0;
+try{const d=JSON.parse(localStorage.getItem('yatra2'))||{};used=d.used||[];diary=d.diary||[];best=d.best||0}catch(e){}
+const save=()=>{try{localStorage.setItem('yatra2',JSON.stringify({used,diary,best}))}catch(e){}};
+function audio(){ac=ac||new AudioContext();ac.resume();return ac}
+function snd(list,type='sine'){if(!$('#sfx').checked)return;const a=audio();list.forEach((f,i)=>{const o=a.createOscillator(),v=a.createGain(),t=a.currentTime+i*.13;o.type=type;o.frequency.value=f;v.gain.setValueAtTime(.001+.25*$('#vol').value,t);v.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(v).connect(a.destination);o.start(t);o.stop(t+.6)})}
+function music(){drone&&drone.forEach(o=>o.stop());drone=null;if(!$('#music').checked)return;const a=audio();drone=[130.8,196,261.6].map(f=>{const o=a.createOscillator(),v=a.createGain();o.frequency.value=f;v.gain.value=.05*$('#vol').value;o.connect(v).connect(a.destination);o.start();return o})}
+function panel(title,...kids){$('#box').hidden=false;$('#box').replaceChildren(el('h3',title),...kids)}
+const button=(t,f)=>{const b=el('button',t);b.onclick=f;return b};
+const keep=v=>{try{v?localStorage.setItem('yatraNow',JSON.stringify(v)):localStorage.removeItem('yatraNow')}catch(e){}};
+const hud=()=>{save();keep(lives&&at<trip.length?{t:trip.map(x=>Y.indexOf(x)),at,lives,score,hint}:null);$('#top').textContent=`💎 ${at}/${trip.length}  ${'🪔'.repeat(lives)}  ⭐ ${score}`};
+const petals=()=>{for(let i=0;i<40;i++){const p=el('span',['🌸','🌼','✨'][i%3]);p.className='fx';p.style.left=Math.random()*96+'vw';p.style.animationDelay=Math.random()+'s';document.body.append(p);setTimeout(()=>p.remove(),4500)}};
+function pickQ(s){const key=q=>s.n+':'+s.q.indexOf(q);let free=s.q.filter(q=>!used.includes(key(q)));if(!free.length){used=used.filter(k=>!k.startsWith(s.n+':'));free=s.q}const q=free[Math.random()*free.length|0];used.push(key(q));save();return q}
+function ask(){const s=trip[at],[q,right,...w]=pickQ(s),p=el('div','');p.className='paper';spin=true;$('#box').hidden=true;snd([330,440,550]);
+let left=30,done=false,opts;const time=el('p',''),note=el('h3','');
+const later=(f,ms)=>{const run=trip;timer=setTimeout(()=>{if(run==trip)f()},ms)};
+const lose=()=>{lives--;snd([180,120],'sawtooth');hud();if(lives)return false;done=true;clearInterval(tick);opts.forEach(b=>b.disabled=true);note.textContent='दीये बुझ गए। सही जवाब: '+right;later(finish,2500);return true};
+opts=[right,...w].sort(()=>Math.random()-.5).map((t,i)=>{const b=button(t,()=>{if(done)return;if(t!=right){b.disabled=true;if(!lose())note.textContent='ग़लत! फिर कोशिश करें।';return}
+done=true;clearInterval(tick);const pts=100+($('#clock').checked?left*3:0);score+=pts;at++;if(!diary.includes(s.n))diary.push(s.n);b.style.background='#7bc67e';note.textContent=`✨ सही! +${pts}`;snd([523,659,784,1047]);petals();hud();later(()=>{$('#let').hidden=true;at==trip.length?finish():travel()},1400)});b.style.animationDelay=.3+i*.12+'s';return b});
+p.append(el('h2','📜 '+s.n),el('h3',q),time,...opts,note);
+if(hint){const h=button('🔍 एक ग़लत जवाब हटाएँ',()=>{const x=opts.find(b=>b.textContent!=right&&!b.disabled);if(x&&!done){x.disabled=true;hint=false;h.remove()}});p.append(h)}
+$('#let').replaceChildren(p);$('#let').hidden=false;
+if($('#clock').checked){time.textContent='⏳ 30';tick=setInterval(()=>{time.textContent='⏳ '+--left;if(left<=0){clearInterval(tick);done=true;if(!lose()){note.textContent='समय ख़त्म! नया सवाल…';later(ask,1500)}}},1000)}}
+function finish(){stopAll();keep(null);if(score>best)best=score;save();if(at==trip.length)petals();panel(at==trip.length?'🏆 मंज़िल मिल गई!':'यात्रा समाप्त',el('p',`रत्न ${at}/${trip.length} | अंक ${score} | सबसे अच्छा ${best}`),button('नई यात्रा',menu))}
+function stopAll(){clearTimeout(timer);clearInterval(tick);cancelAnimationFrame(anim);map.off('moveend',landed);map.stop();spin=false;$('#let').hidden=true;$('#end').hidden=true}
+async function travel(){spin=false;const s=trip[at],a=trip[at-1].p,b=s.p,run=trip;panel('यात्रा जारी है…',el('p','अगला पड़ाव: '+s.n));
+let line=[a,b];
+if(run!=trip||$('#end').hidden)return;
+const draw=c=>map.getSource('road').setData({type:'Feature',geometry:{type:'LineString',coordinates:c}});draw([a,a]);
+map.fitBounds(line.reduce((x,p)=>x.extend(p),new maplibregl.LngLatBounds(a,a)),{padding:{top:70,bottom:200,left:40,right:40},pitch:50,duration:1800});
+const t0=performance.now()+1800;let beat=0;(function step(now){const k=Math.max(0,Math.min(1,(now-t0)/6000)),f=k*(line.length-1),i=Math.min(line.length-2,f|0),m=f-i,at2=[0,1].map(j=>line[i][j]+(line[i+1][j]-line[i][j])*m);me.setLngLat(at2);draw([...line.slice(0,i+1),at2]);if(k>0&&now-beat>400){beat=now;snd([160,120],'triangle')}if(k<1)anim=requestAnimationFrame(step);else arrive()})(performance.now())}
+const landed=()=>{snd([392,523,659]);ask()};
+function arrive(){spin=false;const s=trip[at];me.setLngLat(s.p);map.flyTo({center:s.p,zoom:12.5,pitch:68,bearing:-25,duration:4000,essential:true});panel('पहुँच रहे हैं: '+s.n);map.once('moveend',landed)}
+function plan(a,b,n){const A=Y[a].p,B=Y[b].p,d=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),dx=B[0]-A[0],dy=B[1]-A[1],along=p=>(p[0]-A[0])*dx+(p[1]-A[1])*dy;
+const mid=Y.filter((_,i)=>i!=a&&i!=b).sort((p,q)=>d(A,p.p)+d(p.p,B)-d(A,q.p)-d(q.p,B)).slice(0,n-2).sort((p,q)=>along(p.p)-along(q.p));return[Y[a],...mid,Y[b]]}
+function menu(){$('#top').textContent=`📔 डायरी: ${diary.length}/24 स्थल  |  ⭐ ${best}`;
+const pick=(label,list,val)=>{const x=el('select','');x.setAttribute('aria-label',label);list.forEach(([t,v])=>{const o=el('option',t);o.value=v;x.append(o)});x.value=val;return x};
+const places=Y.map((y,i)=>[y.n,i]),a=pick('शुरुआत',places,0),b=pick('मंज़िल',places,4),n=pick('पड़ाव',[['छोटी यात्रा: 5 पड़ाव',5],['मध्यम: 9 पड़ाव',9],['लंबी: 15 पड़ाव',15],['महायात्रा: 24 पड़ाव',24]],5);
+let old;try{old=JSON.parse(localStorage.getItem('yatraNow'))}catch(e){}
+const go=()=>{$('#end').hidden=false;hud();arrive()};
+panel('ज्ञान यात्रा',...(old?[button('▶ पिछली यात्रा जारी रखें',()=>{trip=old.t.map(i=>Y[i]);({at,lives,score,hint}=old);go()})]:[]),el('small','🟢 शुरुआत'),a,el('small','🏁 मंज़िल'),b,n,button('यात्रा शुरू करें',()=>{if(a.value==b.value)return alert('शुरुआत और मंज़िल अलग चुनें।');trip=plan(+a.value,+b.value,+n.value);at=0;lives=3;score=0;hint=true;go()}),button('📔 धरोहर डायरी',()=>panel('मेरी धरोहर डायरी',el('p',diary.join(' • ')||'अभी कोई रत्न नहीं।'),button('वापस',menu))))}
+if(!window.maplibregl)panel('नक्शा नहीं खुला',el('p','Internet जाँचकर page दोबारा खोलें।'));else{
+const tiles=(t,extra)=>({type:'raster',tiles:[t],tileSize:256,...extra}),dem={type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:14};
+map=new maplibregl.Map({container:'m',center:[79,22],zoom:4,maxPitch:75,style:{version:8,sources:{
+sat:tiles('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg',{maxzoom:14,attribution:'<a href="https://s2maps.eu">Sentinel-2 cloudless - https://s2maps.eu</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017), CC BY 4.0 | Terrain: Mapzen, AWS Open Data'}),
+dem,
+road:{type:'geojson',data:{type:'FeatureCollection',features:[]}}},
+layers:[{id:'sat',type:'raster',source:'sat'},{id:'road',type:'line',source:'road',paint:{'line-color':'#ffb703','line-width':5}}],terrain:{source:'dem',exaggeration:1.5}}});
+map.once('load',()=>{Y.forEach(s=>{const d=el('div','');d.className='pin';d.title=s.n;d.append(Object.assign(el('span',s.n),{style:'position:absolute;top:18px;left:-30px;width:80px;text-align:center;font-size:12px;text-shadow:0 0 4px #000'}));new maplibregl.Marker({element:d}).setLngLat(s.p).addTo(map)});const d=el('div','');d.className='me';me=new maplibregl.Marker({element:d}).setLngLat(Y[0].p).addTo(map);
+menu();$('#exit').onclick=()=>{stopAll();$('#music').checked=false;music();$('#box').hidden=true;const p=el('div','');p.className='paper';p.append(el('h2','🙏 धन्यवाद'),el('p','आपकी यात्रा सहेज ली गई है। अब आप यह tab बंद कर सकते हैं।'),button('वापस खेलें',()=>{$('#let').hidden=true;menu()}));$('#let').replaceChildren(p);$('#let').hidden=false;window.close()};
+$('#end').onclick=()=>{finish()};
+(function turn(){if(spin&&$('#orbit').checked&&!map.isMoving())map.setBearing(map.getBearing()+.06);requestAnimationFrame(turn)})()});
+$('#music').onchange=$('#vol').oninput=music;$('#hill').oninput=e=>map.setTerrain({source:'dem',exaggeration:+e.target.value})}
+</script></body></html>

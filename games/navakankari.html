@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>नवकंकरी | धरोहर</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Yatra+One&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fdf0d5;font:17px/1.6 Hind,system-ui,sans-serif;text-align:center;padding:10px;background:radial-gradient(circle at 50% -10%,#7a1e63,#2b1055 40%,#12082a 80%) fixed}
+h1{font:400 clamp(38px,9vw,64px)/1.3 'Yatra One',Hind,serif;color:#ffc95c;margin:0;text-shadow:0 0 24px #ff9d2e99,0 4px 0 #8f1048}
+h1::before,h1::after{content:"🪔";font-size:.55em;margin:0 12px}
+svg{display:block;width:clamp(290px,calc(100dvh - 300px),560px);max-width:100%;margin:10px auto;border:6px ridge #ffc95c;border-radius:24px;background:linear-gradient(160deg,#c2185b,#4a0b38);box-shadow:0 0 50px #ffb22466}
+path{stroke:#ffd978;stroke-width:.07;fill:none}
+circle{stroke:#ffd978;stroke-width:.05;cursor:pointer;fill:#3a1d66}
+.p1{fill:#ffb224;stroke:#fff;stroke-width:.08}.p2{fill:#2fd0c0;stroke:#fff;stroke-width:.08}
+.sel{stroke:#fff;stroke-width:.18}.can{fill:#2fbf7f}.cut{stroke:#ff3b3b;stroke-width:.18}
+.o{font:600 16px Hind,sans-serif;margin:4px;padding:8px 16px;border-radius:30px;border:2px solid #ffc95c;background:#2a1650;color:#fdf0d5;cursor:pointer}
+#msg,details{max-width:540px;margin:8px auto;padding:10px;border:2px solid #ffc95c;border-radius:18px;background:#251248}
+</style></head><body>
+<h1>नवकंकरी</h1>
+<button class="o" id="c">कंप्यूटर के साथ</button><button class="o" id="t">दो खिलाड़ी</button>
+<p id="s"></p><svg id="v" viewBox="-.6 -.6 7.2 7.2"></svg><div id="msg" aria-live="polite"></div>
+<details><summary>कैसे खेलें</summary><p>1. बारी-बारी से किसी ख़ाली बिंदु पर एक कंकरी रखें। दोनों के पास 9 हैं।<br>2. सब रखने के बाद अपनी कंकरी रेखा पर पास वाले ख़ाली बिंदु तक खिसकाएँ।<br>3. एक सीधी रेखा में 3 कंकरी बनीं, तो सामने वाले की 1 कंकरी हटाएँ।<br>4. जिसके पास 3 बचें, वह कहीं भी कूद सकता है।<br><b>जीत:</b> सामने वाले की 2 कंकरी बचें या उसकी कोई चाल न रहे।</p></details>
+<script>
+const P='00 30 60 11 31 51 22 32 42 03 13 23 43 53 63 24 34 44 15 35 55 06 36 66'.split(' ').map(p=>[+p[0],+p[1]]);
+const M=[[0,1,2],[3,4,5],[6,7,8],[9,10,11],[12,13,14],[15,16,17],[18,19,20],[21,22,23],[0,9,21],[3,10,18],[6,11,15],[1,4,7],[16,19,22],[8,12,17],[5,13,20],[2,14,23]];
+const A=P.map((_,i)=>M.flatMap(m=>{const k=m.indexOf(i);return k<0?[]:[m[k-1],m[k+1]].filter(x=>x!=null)}));
+const $=q=>document.querySelector(q),say=t=>$('#msg').textContent=t;
+let b,hand,turn,sel,cut,cpu,over,quiet,timer;
+const count=p=>b.filter(v=>v==p).length,NM=p=>cpu?(p==1?'आप':'कंप्यूटर'):(p==1?'सुनहरा':'हरा');
+const inMill=i=>M.some(m=>m.includes(i)&&m.every(x=>b[x]==b[i]));
+const targets=f=>P.map((_,i)=>i).filter(i=>!b[i]&&(f==null||count(turn)==3||A[f].includes(i)));
+const moves=()=>hand[turn-1]?targets().map(t=>({t})):b.flatMap((v,f)=>v==turn?targets(f).map(t=>({f,t})):[]);
+const removable=()=>{const o=b.map((v,i)=>v==3-turn?i:-1).filter(i=>i>=0),f=o.filter(i=>!inMill(i));return f.length?f:o};
+const threats=p=>M.filter(m=>m.filter(x=>b[x]==p).length==2&&m.some(x=>!b[x])).length;
+function draw(){const can=cut?removable():sel!=null?targets(sel):[];
+$('#v').innerHTML='<path d="M0 0H6V6H0ZM1 1H5V5H1ZM2 2H4V4H2ZM3 0V2M3 4V6M0 3H2M4 3H6"/>'+P.map(([x,y],i)=>`<circle data-i="${i}" cx="${x}" cy="${y}" r="${b[i]?.34:.2}" class="${b[i]?'p'+b[i]:''} ${i==sel?'sel':''} ${can.includes(i)?(cut?'cut':'can'):''}"/>`).join('');
+$('#s').textContent=`${NM(turn)} की बारी। रखने को बाकी: ${hand[0]} और ${hand[1]}`}
+function end(t){over=true;say(t)}
+function next(){cut=false;turn=3-turn;
+if(!hand[turn-1]&&count(turn)<3||!moves().length)end(NM(3-turn)+' की जीत! 🏆🌸');
+else if(quiet>=60)end('बराबरी! 🤝');
+draw();bot()}
+function move(m){if(m.f!=null)b[m.f]=0;else hand[turn-1]--;b[m.t]=turn;sel=null;quiet=hand[1]?0:quiet+1;
+if(inMill(m.t)){cut=true;quiet=0;say(NM(turn)+': तीन की लाइन! 🎉 लाल घेरे वाली एक कंकरी हटाएँ।');draw();bot()}else{say('');next()}}
+function remove(i){b[i]=0;say('एक कंकरी गई! 💥');next()}
+function bot(){if(over||!cpu||turn!=2)return;timer=setTimeout(()=>{const best=(list,f)=>list.map(x=>[f(x)+Math.random(),x]).sort((a,c)=>c[0]-a[0])[0][1];
+if(cut)return remove(best(removable(),i=>{const n=threats(1);b[i]=0;const d=n-threats(1);b[i]=1;return d}));
+move(best(moves(),m=>{const old=[...b];if(m.f!=null)b[m.f]=0;b[m.t]=2;const v=(inMill(m.t)?100:0)-threats(1)*20+threats(2)*5+A[m.t].length;b=old;return v}))},700)}
+$('#v').onclick=e=>{const d=e.target.dataset.i;if(d==null||over||cpu&&turn==2)return;const i=+d;
+if(cut){if(removable().includes(i))remove(i);return}
+if(hand[turn-1]){if(!b[i])move({t:i});return}
+if(b[i]==turn){sel=i;draw()}else if(sel!=null&&targets(sel).includes(i))move({f:sel,t:i})};
+function start(c){clearTimeout(timer);cpu=c;b=Array(24).fill(0);hand=[9,9];turn=1;sel=null;cut=over=false;quiet=0;say('किसी ख़ाली बिंदु पर अपनी पहली कंकरी रखें।');draw()}
+$('#c').onclick=()=>start(true);$('#t').onclick=()=>start(false);start(true);
+</script><script src="../common.js"></script></body></html>
