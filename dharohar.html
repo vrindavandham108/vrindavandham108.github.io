@@ -1,8 +1,8 @@
-<!doctype html><html lang="hi"><head><meta charset="utf-8"><title>धरोहर · वृन्दावन धाम</title>
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314164f'/%3E%3Cpath d='M22 58C26 44 30 30 42 8' stroke='%23ffb224' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='42' cy='22' rx='12' ry='17' transform='rotate(18 42 22)' fill='%2300707a'/%3E%3Cellipse cx='42' cy='22' rx='8' ry='12' transform='rotate(18 42 22)' fill='%231f7a46'/%3E%3Cellipse cx='42' cy='22' rx='4.5' ry='7' transform='rotate(18 42 22)' fill='%23ffb224'/%3E%3Cellipse cx='42' cy='22' rx='2' ry='3.5' transform='rotate(18 42 22)' fill='%2314164f'/%3E%3C/svg%3E"><title>धरोहर · वृन्दावन धाम</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("vd-mode")||"light"}catch(e){}</script>
 <meta name="claude:search" content="धरोहर: a Hindi preview page about India's scriptures, wars, kings, history, heritage and niti, with three cards and tabs.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Yatra+One&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" href="dharohar-adhyay.js" as="script"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Yatra+One&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light;--bg:#fff4da;--card:#fff;--ink:#24113a;--h:#8f1048;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#161230;--card:#241d45;--ink:#f1e7d4;--h:#ffc95c}}
@@ -74,7 +74,31 @@ details p{white-space:pre-line}
 #vdm{display:flex;justify-content:center;gap:20px;padding:8px 4px 6px;border-bottom:1px solid #ffb22466}
 #vdm a{color:#fff4da;font-weight:600;text-decoration:none;white-space:nowrap}#vdm a[aria-current]{color:#ffb224}#vdm span{margin-right:4px}
 @media(max-width:700px){#vdm{justify-content:space-between;gap:2px}#vdm a{display:flex;flex-direction:column;align-items:center;font-size:.78rem;line-height:1.35}#vdm span{margin:0;font-size:1.15rem}}
-</style></head><body><div class="vdtop"><div id="vdm"><a href="index.html#home"><span>🏠</span>मुख्य</a><a href="index.html#shree-hari"><span>🪈</span>श्रीहरि</a><a href="index.html#shiv"><span>🔱</span>शिव-पार्वती</a><a href="index.html#brahmanda"><span>🌌</span>सृष्टि</a><a href="dharohar.html" aria-current="page"><span>🏺</span>धरोहर</a><a href="index.html#quiz"><span>🎯</span>खेल</a></div><nav id="nav"></nav></div><main id="m"></main>
+:root{--marigold:#ffb224;--gulal:#d6246e;--tulsi:#1f7a46;--night:#14164f}
+.toran{height:22px;background:radial-gradient(circle at 50% 0,var(--marigold) 0 13px,transparent 14px) 0 0/34px 22px repeat-x,radial-gradient(circle at 50% 0,var(--gulal) 0 17px,transparent 18px) 17px 0/34px 22px repeat-x,var(--tulsi)}
+#aboutBox{max-width:640px;width:92%;max-height:86vh;overflow:auto;border:0;border-radius:20px;padding:26px 28px;background:#fff8ea;color:#3a2a14;line-height:1.85;box-shadow:0 20px 60px rgba(0,0,0,.4)}#aboutBox::backdrop{background:rgba(10,12,30,.6)}#aboutBox h2{margin:0 0 8px;font:400 1.8rem var(--display)}#aboutBox h3{margin:16px 0 2px;font-size:1.05rem;color:#9a4a12}#aboutBox p{margin:0}#aboutBox .abEnd{text-align:center;margin-top:18px;font-weight:600}#abClose{display:block;margin:14px auto 0;padding:8px 26px;border:0;border-radius:999px;background:#9a4a12;color:#fff;font:600 1rem inherit;cursor:pointer}
+[data-theme=dark] #aboutBox{background:#1b2347;color:#e8ecfa}[data-theme=dark] #aboutBox h3{color:#ffd37a}[data-theme=dark] #abClose{background:#ffd37a;color:#1b2347}
+#vdm a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+.vdtop nav a{padding:4px 16px}
+@media(max-width:400px){.vdtop nav a{padding:3px 8px}}
+@media(max-width:340px){.vdtop nav{gap:3px}.vdtop nav a{padding:2px 6px;font-size:.8rem}#vdm a{font-size:.72rem}.niti>.k,.niti>.ban{flex-basis:100%;min-width:0}main{overflow-wrap:anywhere}}
+#dock{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;gap:8px}
+#dock button{width:42px;height:42px;border-radius:50%;cursor:pointer;border:2px solid var(--marigold);font-size:1.15rem;background:var(--night);color:#fff4da;box-shadow:0 2px 10px #0006}
+#dock #aboutBtn{background:var(--marigold);color:var(--night);font-weight:800;margin:0}
+#up{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:15;font:600 1rem Hind,sans-serif;padding:9px 20px;border-radius:99px;border:2px solid #fff4da;background:var(--marigold);color:#24113a;cursor:pointer}
+footer{background:linear-gradient(#14164f,#0b0d30);border-top:6px double #ffb224;text-align:center;padding:34px 12px 80px;color:#ffb3d0}
+footer p{margin:0}footer .fm{font:400 clamp(1.5rem,6vw,2.4rem) 'Yatra One',serif;color:#ffb224}
+</style></head><body><div class="vdtop"><div id="vdm"><a href="index.html#home"><span>🏠</span>मुख्य</a><a href="index.html#shree-hari"><span>🪈</span>श्रीहरि</a><a href="index.html#shiv"><span>🔱</span>शिव-पार्वती</a><a href="index.html#brahmanda"><span>🌌</span>सृष्टि</a><a href="dharohar.html" aria-current="page"><span>🏺</span>धरोहर</a><a href="index.html#quiz"><span>🎯</span>खेल</a></div><nav id="nav"></nav></div><div class="toran" aria-hidden="true"></div><main id="m"></main>
+<footer><p class="fm">ॐ नमो भगवते वासुदेवाय</p><p>राधे राधे</p></footer>
+<dialog id="aboutBox" aria-labelledby="abT"><h2 id="abT">इस साइट के बारे में</h2>
+<h3>यह साइट क्या है</h3><p>वृन्दावन धाम भक्ति, ज्ञान और भारतीय संस्कृति का एक छोटा-सा आँगन है। इसमें चित्र, भजन, भक्ति-गीत और भक्तों के चरित्र हैं; श्रीहरि और शिव-पार्वती की कथाएँ हैं; सृष्टि, वेद-पुराण और तीर्थों का परिचय है; धरोहर में स्तोत्र, इतिहास, वीर और कलाएँ हैं; और खेल में प्रश्नोत्तरी के साथ भारत के पुराने खेल।</p>
+<h3>उद्देश्य</h3><p>हमारी कथाएँ, परंपराएँ और विरासत सरल भाषा में, एक जगह, सबके लिए सुलभ हों, खासकर नई पीढ़ी के लिए। पढ़ें, सुनें, खेलें और अपनी जड़ों से जुड़ें। यह किसी संस्था, संप्रदाय या व्यापार की साइट नहीं है और यहाँ कुछ बेचा नहीं जाता।</p>
+<h3>सामग्री के बारे में</h3><p>कथाएँ भागवत, रामायण, महाभारत, शिवपुराण, देवी-माहात्म्य और अन्य ग्रंथों तथा लोक-परंपरा पर आधारित हैं। इतिहास का भाग सरल परिचय है; तारीखें और आँकड़े प्रामाणिक स्रोतों से मिलाकर पढ़ें। जहाँ ग्रंथों या विद्वानों में मतभेद है, वहाँ यह लिखने की कोशिश की गई है। चित्र कलात्मक चित्रण हैं, फ़ोटो नहीं, और कृत्रिम बुद्धि की सहायता से बनाए गए हैं।</p>
+<h3>एक विनम्र निवेदन</h3><p>हर देवता, भक्त और परंपरा के प्रति पूरा सम्मान है, और किसी की आस्था को ठेस पहुँचाना या किसी को छोटा-बड़ा दिखाना इसका उद्देश्य नहीं है। वैष्णव, शैव, शाक्त और अन्य सभी धाराएँ अपने इष्ट को परम मानती हैं, और यहाँ सब एक-दूसरे के साथ रखी गई हैं। ज्योतिष की जानकारी परंपरा का परिचय है, कोई वैज्ञानिक दावा या सलाह नहीं। यदि कहीं कोई भूल, कमी या असावधानी दिखे, तो उसे प्रेम से सुधारने का अवसर दीजिए।</p>
+<h3>आपकी जानकारी</h3><p>इस साइट पर कोई खाता नहीं बनता और हम कोई व्यक्तिगत जानकारी नहीं लेते। आपकी पसंद (Light या Dark), बुकमार्क, पढ़े हुए अध्याय और खेल की प्रगति जैसी बातें केवल आपके अपने ब्राउज़र में रहती हैं। नक्शा और फ़ॉन्ट जैसी कुछ चीज़ें दूसरी सेवाओं से आती हैं।</p>
+<p class="abEnd">॥ हरि ॐ तत्सत् ॥</p><button id="abClose" type="button">बंद करें</button></dialog>
+<div id="dock"><button id="modeBtn" type="button"></button><button id="aboutBtn" type="button" aria-label="इस साइट के बारे में">?</button></div>
+<button id="up" type="button" hidden>↑ ऊपर</button>
 <script src="dharohar-adhyay.js"></script>
 <script>
 const D=[
@@ -302,4 +326,10 @@ function show(){
  else m.append(g);if(s[0]==='वीर')g.before(filters(g));if(s[0]==='कालक्रम'){g.before(quick(),search());const x=el('section','k loot'),d=el('details');x.append(el('h3','','आक्रमण और लूट: भारत की क्षति'),el('p','','सदियों में बार-बार हुए आक्रमणों में नगर, मंदिर और विद्या-केंद्र उजाड़े गए और अपार धन बाहर ले जाया गया।'));d.append(el('summary','','📖 विस्तार से'),el('p','','सोमनाथ, नालंदा और हम्पी जैसे वैभव के केंद्रों ने भारी विनाश सहा। अंग्रेज़ी राज में लगान और व्यापार के रास्ते धन लगातार बाहर गया। फिर भी भारत ने अपनी आस्था, भाषा और ज्ञान को जीवित रखा और बार-बार पुनर्निर्माण किया। सोमनाथ मंदिर का नया निर्माण इसका उदाहरण है।'));x.append(d);setTimeout(()=>g.after(x))}if(s[0]==='कालक्रम')g.querySelectorAll('a.k').forEach(a=>a.append(el('span','go','अध्याय देखें →')));if(s[0]==='वीर')g.querySelectorAll('a.k').forEach(a=>a.append(el('span','go','पूरा पढ़ें →')));if(s[0]!=='स्तोत्र'&&s[3])m.append(el('p','n',s[3]))}
  scrollTo(0,0)}
 addEventListener('hashchange',show);show();
-</script></body></html>
+</script><script>
+{const q=id=>document.getElementById(id),root=document.documentElement,paint=()=>{const d=root.dataset.theme==='dark',b=q('modeBtn');b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',d?'Light mode':'Dark mode')};
+paint();q('modeBtn').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';paint();try{localStorage.setItem('vd-mode',root.dataset.theme)}catch(e){}};
+const a=q('aboutBox');q('aboutBtn').onclick=()=>a.showModal();q('abClose').onclick=()=>a.close();a.addEventListener('click',e=>{if(e.target===a)a.close()});
+q('up').onclick=()=>scrollTo({top:0,behavior:'smooth'});addEventListener('scroll',()=>q('up').hidden=scrollY<600,{passive:true})}
+</script>
+</body></html>
