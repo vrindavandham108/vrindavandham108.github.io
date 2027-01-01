@@ -443,6 +443,16 @@ nav .wrap{gap:4px 16px}
 .kh-play{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#12082a;color:#fff4da;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 .kh-top{justify-content:space-between;padding:6px 8px}.kh-top a,.kh-top button{font:600 .95rem var(--body);color:#fff4da;background:#2a1650;border:2px solid #ffd36a;border-radius:99px;padding:4px 12px;text-decoration:none;white-space:nowrap}
 .kh-play iframe{flex:1;border:0;width:100%}
+@media(max-width:600px){
+#navSh,#navBr{gap:6px!important;padding:0 8px 10px!important}
+#navSh>a,#navBr>a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:42px;padding:4px 2px!important;font-size:1.05rem!important;white-space:nowrap}
+#navSh>a[href="#shiv"],#navBr>a[href="#brahmanda"]{flex:0 0 46px;font-size:0!important}
+#navSh>a[href="#shiv"]::before,#navBr>a[href="#brahmanda"]::before{content:"←";font-size:1.4rem}
+#shiv,#brahmanda{scroll-margin-top:160px}
+main section[data-page]{padding-block:16px 32px}
+#shiv .sh-hero,#brahmanda .br-hero{padding:0!important}
+}
+@media(max-width:340px){#navSh>a,#navBr>a{font-size:.9rem!important}#navSh>a[href="#shiv"],#navBr>a[href="#brahmanda"]{flex-basis:36px}}
 </style>
 
 <nav id="navVd" aria-label="Sections"><div class="wrap"><a href="#home" data-p="home" aria-label="मुख्य पृष्ठ"><span class="ic">🏠 </span><span class="hm">मुख्य</span><span class="pg"> पृष्ठ</span></a><a href="#shree-hari" data-p="shree-hari"><span class="ic">🪈 </span>श्रीहरि</a><a href="#shiv" data-p="shiv"><span class="ic">🔱 </span>शिव-पार्वती</a><a href="#brahmanda" data-p="brahmanda"><span class="ic">🌌 </span>सृष्टि</a><a href="dharohar.html"><span class="ic">🏺 </span>धरोहर</a><a href="#quiz" data-p="quiz"><span class="ic">🎯 </span>खेल</a></div>
