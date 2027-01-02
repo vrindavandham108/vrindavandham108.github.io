@@ -88,6 +88,13 @@ details p{white-space:pre-line}
 #up{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:15;font:600 1rem Hind,sans-serif;padding:9px 20px;border-radius:99px;border:2px solid #fff4da;background:var(--marigold);color:#24113a;cursor:pointer}
 footer{background:linear-gradient(#14164f,#0b0d30);border-top:6px double #ffb224;text-align:center;padding:34px 12px 80px;color:#ffb3d0}
 footer p{margin:0}footer .fm{font:400 clamp(1.5rem,6vw,2.4rem) 'Yatra One',serif;color:#ffb224}
+@media(max-width:600px){
+.vdtop #nav{gap:6px;padding:6px 8px 10px}
+#nav>a:not(:only-child){flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:42px;padding:4px 3px;font-size:1.05rem}
+#nav>a:first-child:not(:only-child){flex:0 0 46px;font-size:0}
+#nav>a:first-child:not(:only-child)::before{content:"←";font-size:1.4rem}
+}
+@media(max-width:340px){.vdtop #nav{gap:3px;padding-inline:4px}#nav>a:not(:only-child){font-size:.82rem;padding:4px 1px}#nav>a:first-child:not(:only-child){flex-basis:34px;font-size:0}}
 </style></head><body><div class="vdtop"><div id="vdm"><a href="index.html#home"><span>🏠</span>मुख्य</a><a href="index.html#shree-hari"><span>🪈</span>श्रीहरि</a><a href="index.html#shiv"><span>🔱</span>शिव-पार्वती</a><a href="index.html#brahmanda"><span>🌌</span>सृष्टि</a><a href="dharohar.html" aria-current="page"><span>🏺</span>धरोहर</a><a href="index.html#quiz"><span>🎯</span>खेल</a></div><nav id="nav"></nav></div><div class="toran" aria-hidden="true"></div><main id="m"></main>
 <footer><p class="fm">ॐ नमो भगवते वासुदेवाय</p><p>राधे राधे</p></footer>
 <dialog id="aboutBox" aria-labelledby="abT"><h2 id="abT">इस साइट के बारे में</h2>
